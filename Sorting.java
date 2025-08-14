@@ -2,12 +2,15 @@ public class Sorting {
  public static void main(String[] args) {
     int arr[] = {5, 2, 8, 1, 3};
     //  bubblesorting(arr);
-    //  printarr(arr);
-    //  selectionsorting(arr);
+      selectionsorting(arr);
+    // insertion(arr);
+        printarr(arr);
+
  }
 
  public static void insertion(int[] arr ){
-    for(int i = 0;i<arr.length;i++){
+    //-----------------------shifting method-------------------------
+    for(int i = 1;i<arr.length;i++){
         int curr = i;
         int prev = i-1;
         while(prev >=0 && arr[prev] > arr[curr]){
@@ -16,26 +19,33 @@ public class Sorting {
         }
         arr[prev+1] = arr[curr];
     }
+// -----------------swapping method-------------------
+    //     for(int i = 1;i<arr.length;i++){
+    //     int j = i;
+    //    while( i>0 && arr[i-1]>arr[i] ){
+    //     int temp = arr[i];
+    //     arr[i] = arr[i-1];
+    //     arr[i-1] = temp;
+    //     i--;
+    //    }
+    //    i = j;
+    // }
  }
 
  public static void selectionsorting(int[] arr) {
     
-     for(int i = 0; i<arr.length-1; i++){
-        int min = i;
-        for(int j = i+1; j<arr.length; j++){
-            if(arr[min]>arr[j]){
-               min = j;
-            }
-            
-            }
-            if(min == i) {
-                continue; // No need to swap if the minimum is already in place
-            }
-            int temp = arr[min];
-            arr[min] = arr[i];
-            arr[i] = temp;
-        
+   for(int i = 0;i<arr.length-1;i++){
+    int min = i;
+    for(int j = i+1;j<arr.length;j++){
+        if(arr[j]<arr[min]){
+            min = j;
         }
+    }
+    int temp = arr[min];
+    arr[min] = arr[i];
+    arr[i] = temp;
+
+   }
  }
 
  public static void printarr(int[] arr) {
