@@ -2,12 +2,37 @@ public class Sorting {
  public static void main(String[] args) {
     int arr[] = {5, 2, 8, 1, 3};
     //  bubblesorting(arr);
-      selectionsorting(arr);
+      //selectionsorting(arr);
     // insertion(arr);
-        printarr(arr);
+    counting(arr);
+         printarr(arr);
 
  }
 
+public static void counting(int[] arr){
+
+    int max = arr[0];
+    for(int i = 1;i<arr.length;i++){
+        if(arr[i]> max){
+            max = arr[i];
+        }
+    }
+
+    int count[] = new int[max+1];
+
+    for(int i = 0;i<arr.length;i++){
+        count[arr[i]]++;
+    }
+    int j = 0;
+    for(int i = 0;i<count.length;i++){
+        while(count[i]>0){
+            arr[j] = i;
+            count[i]--;
+            j++;
+        }
+    }
+
+}
  public static void insertion(int[] arr ){
     //-----------------------shifting method-------------------------
     for(int i = 1;i<arr.length;i++){
