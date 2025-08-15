@@ -8,7 +8,7 @@ public class Arrays2d {
 
         int n  = matrix.length-1;
         int m = matrix[0].length-1;
-        int key = 38;
+        int key = 33;
 
         // largest(matrix);
         // spiral(matrix,n,m);
@@ -27,9 +27,12 @@ public class Arrays2d {
         while(i <= n && j >= 0 ){
             if(key < s){
                 j--;
+                s=matrix[i][j];
             }
             else if(key> s){
                 i++;
+                s=matrix[i][j];
+
             }
             else{
                 c= 1;
