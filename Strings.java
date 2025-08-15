@@ -4,12 +4,34 @@ public class Strings {
         String str1  = "apple";
         String str2 = "banana";
         String str3 = "hi my name is sathvik shetty";
+        String str4 = "aabbcd";
 
         // palindrome(str);
         // largeststring(str1,str2);
         // System.out.println(shortestpath(str));
-        System.out.println(Uppercasefirstletter(str3));
+
+        // System.out.println(Uppercasefirstletter(str3));
+        System.out.println(CompressString(str4));
     }
+
+    public static String CompressString(String str){
+        StringBuilder sb = new StringBuilder("");
+        for(int i = 0;i<str.length();i++){
+            Integer count = 1;
+        while(i<str.length()-1 && str.charAt(i) == str.charAt(i+1) ){
+            count++;
+            i++;
+        }
+        sb.append(str.charAt(i));
+        if(count > 1){
+
+            sb.append(count.toString());
+        }
+        }
+        return sb.toString();
+    }
+
+
 
     public static String Uppercasefirstletter(String str3){
         StringBuilder str = new StringBuilder("");
