@@ -1,8 +1,71 @@
 public class Strings {
     public static void main(String args[]){
-        String str = "bhalehale";
+        String str = "WNEENESENNN";
+        String str1  = "apple";
+        String str2 = "banana";
+        String str3 = "hi my name is sathvik shetty";
 
-        palindrome(str);
+        // palindrome(str);
+        // largeststring(str1,str2);
+        // System.out.println(shortestpath(str));
+        System.out.println(Uppercasefirstletter(str3));
+    }
+
+    public static String Uppercasefirstletter(String str3){
+        StringBuilder str = new StringBuilder("");
+        str.append(Character.toUpperCase(str3.charAt(0)));
+
+        for(int i = 1;i<str3.length();i++){
+            if(str3.charAt(i) == ' ' && i< str3.length()-1){
+                str.append(str3.charAt(i));
+                i++;
+                str.append(Character.toUpperCase(str3.charAt(i)));
+            }
+            else{
+                str.append(str3.charAt(i));
+            }
+        }
+        return str.toString();
+
+    }
+
+public static void largeststring(String str1, String str2){
+    if(str1.compareTo(str2)>0){
+        System.out.println("The largest String is "+str1);
+    }
+    else if(str1.compareTo(str2)<0){
+        System.out.println("The largest String is "+str2);
+    }
+    else{
+        System.out.println("Both are Equal");
+    }
+}
+
+    public static float shortestpath(String str){
+        int x = 0;
+        int y = 0;
+        for(int i = 0;i<str.length();i++){
+            if(str.charAt(i)=='W'){
+                x--;
+            }
+            else if(str.charAt(i)=='E'){
+                x++;
+            }
+            else if(str.charAt(i)=='S'){
+                y--;
+            }
+            else if(str.charAt(i)=='N'){
+                y++;
+            }
+            else{
+                System.out.println("Wrong direction");
+                return -1;
+            }
+           
+        } 
+         int x1 = x*x;
+         int y1 = y*y;
+        return (float)Math.sqrt(x1 + y1);
     }
 
     public static void palindrome(String str){
