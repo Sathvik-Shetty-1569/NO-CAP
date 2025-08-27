@@ -2,10 +2,12 @@ public class DividenConquere {
 
     public static void main(String args[]) {
         int arr[] = { 6, 3, 9, 5, 2, 8 };
-
-        quicksort(0,arr.length-1, arr);
+        int arr1[] = {4,5,6,8,0,1,2};
+        int key = 0;
+        // quicksort(0,arr.length-1, arr);
         // mergesort(0, arr.length - 1, arr);
-        printarr(arr);
+        // printarr(arr);
+        System.out.print(roatatedarray(arr1, key));
 
     }
 
@@ -19,10 +21,38 @@ public class DividenConquere {
         quicksort(pivot+1, ei, arr);
     }
 
+    public static int roatatedarray(int nums[], int target) {
+
+        int si = 0;
+        int ei = nums.length - 1;
+        while (si <= ei) {
+            int mid = (si + ei) / 2;
+            if (nums[mid] == target) {
+                return mid;
+            }
+
+            if (nums[si] <= nums[mid]) {// On Line L1
+                if (target >= nums[si] && target < nums[mid]) {
+                    ei = mid - 1;
+                } else {
+                    si = mid + 1;
+                }
+            } else {
+                if (target > nums[mid] && target <= nums[ei]) {
+                    si = mid + 1;
+                } else {
+                    ei = mid - 1;
+                }
+            }
+        }
+        return -1;
+
+    }
+
     public static int partition(int si, int ei, int arr[]){
         int i = si-1;
         int pivot = arr[ei];
-        for(int j = si;j<=ei;j++){
+        for(int j = si;j<ei;j++){
           if(arr[j]<pivot){
             i++;
             int temp = arr[j];
