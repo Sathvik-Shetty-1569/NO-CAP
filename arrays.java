@@ -2,7 +2,7 @@ import java.util.Scanner;
 
 public class arrays {
     public static void main(String[] args) {
-        int arr[] = { 4, 5, 6, 7, 0, 1, 2 };
+        int arr[] = { 0, 1, 2, -3, 4, -5,7 ,9 };
         int key = 0;
         // binearySearch(arr, key);
         // reverseArray(arr);
@@ -10,8 +10,8 @@ public class arrays {
         // subarray(arr);
         // maxsubarray(arr);
         // kadanesmaxsubarraysum(arr);
-        // prefixmaxsubarraysum(arr);
-        System.out.print(roatatedarray(arr, key));
+        prefixmaxsubarraysum(arr);
+        // System.out.print(roatatedarray(arr, key));
         // System.out.println(distinctint(arr));
 
     }
@@ -88,25 +88,30 @@ public class arrays {
     }
 
     public static void prefixmaxsubarraysum(int arr[]) {
+        // int arr[] = { 0, 1, 2, -3, 4, -5,7 ,9 };
 
         int pre[] = new int[arr.length];
         pre[0] = arr[0];
         int cursum = 0;
         int max = 0;
-
+        // System.out.print(pre[0]+" ");
         for (int i = 1; i < arr.length; i++) {
             pre[i] = pre[i - 1] + arr[i];
+            // System.out.print(pre[i]+" ");
         }
+        // System.out.println();
 
         for (int i = 0; i < arr.length - 1; i++) {
 
             for (int j = i + 1; j < arr.length; j++) {
                 cursum = i == 0 ? pre[j] : pre[j] - pre[i - 1];
+                // System.out.print(cursum+" ");
 
                 if (max < cursum) {
                     max = cursum;
                 }
             }
+            // System.out.println();
 
         }
         System.out.print("Max Subarray sum is " + max);

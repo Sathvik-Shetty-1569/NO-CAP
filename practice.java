@@ -5,6 +5,8 @@ public class practice {
         printarr(arr);
     }
 
+   
+
     public static void bubblesorting(int arr[]) {
         for (int k = arr.length - 1; k > 0; k--) {
             for (int i = 0; i < k; i++) {

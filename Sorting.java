@@ -5,7 +5,7 @@ public class Sorting {
       //selectionsorting(arr);
     // insertion(arr);
     counting(arr);
-         printarr(arr);
+    printarr(arr);
 
  }
 

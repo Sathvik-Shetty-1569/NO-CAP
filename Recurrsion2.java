@@ -21,7 +21,6 @@ public class Recurrsion2 {
             System.out.println(s);
             return;
         }
-
             binary(0, n-1, s + "0");
          if(lastPlace == 0){
             binary(1, n-1, s+"1");
