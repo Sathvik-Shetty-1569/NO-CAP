@@ -6,12 +6,14 @@ public class Strings {
         String str3 = "hi my name is sathvik shetty";
         String str4 = "aabbcd";
 
+        System.out.println(str1.compareTo(str2));
+
         // palindrome(str);
         // largeststring(str1,str2);
         // System.out.println(shortestpath(str));
 
         // System.out.println(Uppercasefirstletter(str3));
-        System.out.println(CompressString(str4));
+        // System.out.println(CompressString(str4));
     }
 
     public static String CompressString(String str){
