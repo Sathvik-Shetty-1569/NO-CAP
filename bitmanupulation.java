@@ -13,9 +13,36 @@ class bitmanupulation {
         // System.out.println(clearrange(10,2,4));
         // System.out.println(powercheck(8));
         // System.out.println(countsetbits(10));
-        System.out.println(fastexponential(3,5));
-        System.out.println(modulusexponentiation(2,10,100));
+        // System.out.println(fastexponential(3,5));
+        // System.out.println(modulusexponentiation(2,10,100));
+        // System.out.println(swapint(3,4)[0]+" , "+swapint(3, 4)[1]);
+        // System.out.println(addone(1));
+        uppercasetolowercase();
 
+    }
+
+    public static void uppercasetolowercase(){
+        for(char ch= 'A';ch <= 'Z'; ch++ ){
+            System.out.print((char)(ch | ' ')+" ");
+        }
+    }
+
+    
+
+    public static int addone(int a){
+        int i = -~a;
+        return i;
+    }
+
+    public static int[] swapint(int i, int j){
+        int a []= new int [2];
+        
+        i = i^j;
+        j = i^j;
+        i= i^j;
+        a[0] = i;
+        a[1] = j;
+        return a;
     }
 
     public static int modulusexponentiation(int n, int p,int m){
