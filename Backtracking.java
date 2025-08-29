@@ -21,8 +21,7 @@ public class Backtracking {
         }
         for(int i = 0;i<str.length();i++){
             char curr = str.charAt(i);
-            String Newstr = str.substring(0, i) + str.substring(i);
-
+            String Newstr = str.substring(0, i) + str.substring(i+1);
             permutation(ans+curr, Newstr);
         }
 
