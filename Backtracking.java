@@ -4,13 +4,34 @@ public class Backtracking {
     // arraybacktrack(arr, 0,1);
     // printarr(arr);
     String str = "abc";
-    String ans = "";
-    subset(str, ans, 0);
+    StringBuilder ans = new StringBuilder("");
+    // subset(str, ans, 0);
+    String ans1 = "";
+    permutation( ans1, str);
+
 
 
     }
 
-    public static void subset(String str, String ans,int i ){
+    public static void permutation(String ans, String str){
+
+        if(str.length() == 0){
+            System.out.println(ans);
+            return;
+        }
+        for(int i = 0;i<str.length();i++){
+            char curr = str.charAt(i);
+            String Newstr = str.substring(0, i) + str.substring(i);
+
+            permutation(ans+curr, Newstr);
+        }
+
+
+
+
+    }
+
+    public static void subset(String str, StringBuilder ans,int i ){
 
         if(i == str.length()){
             if(ans.length() == 0){
@@ -19,7 +40,8 @@ public class Backtracking {
             System.out.print(ans+", ");
             return;
         }
-        subset(str, ans + str.charAt(i), i+1);
+        subset(str, ans.append(str.charAt(i)), i+1);
+        ans.deleteCharAt(ans.length()-1);
         subset(str, ans, i+1);
     }
 
