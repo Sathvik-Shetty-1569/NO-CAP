@@ -1,4 +1,5 @@
 public class Backtracking {
+    static int count = 0;
     public static void main(String args[]) {
         // int arr[] = new int [4];
         // // arraybacktrack(arr, 0,1);
@@ -8,24 +9,41 @@ public class Backtracking {
         // // subset(str, ans, 0);
         // String ans1 = "";
         // permutation( ans1, str);
+        // char board[][] = new char[1][1];
+        // for (int i = 0; i < board.length; i++) {
+        //     for (int j = 0; j < board[0].length; j++) {
+        //         board[i][j] = '-';
+        //     }
+        // }
+        // // NQueen(board, 0);
+        // NHorse(board, 0);
+        // System.out.println(NHorsep(board, 0));
+        // System.out.println("Total ways of N Horse "+count);
 
-        char board[][] = new char[2][2];
-        for (int i = 0; i < board.length; i++) {
-            for (int j = 0; j < board[0].length; j++) {
-                board[i][j] = '-';
-            }
-        }
-
-        // NQueen(board, 0);
-        NHorse(board, 0);
-
-
+        System.out.println(Gridways(0, 0, 3, 3));
     }
 
-    public static void NHorse(char board [][],int row){
 
+    public static int Gridways(int i, int j , int n , int m){
+
+        if(i == n || j == m){
+            return 0;
+        }
+        else if(i == n-1 && j == m-1){
+            return 1;
+        }
+        int w1 = Gridways(i+1, j, n, m);
+        int w2 = Gridways(i, j+1, n, m);
+
+        return w1 + w2;
+    }
+
+
+
+public static void NHorse(char board [][],int row){
   if (board.length == row) {
             System.out.println("-------chess board---------");
+            count++;
             printboard(board);
             return;
         }
@@ -37,6 +55,29 @@ public class Backtracking {
 
             }
         }
+    }
+
+ public static boolean NHorsep(char board [][],int row){
+
+  if (board.length == row) {
+            System.out.println("-------chess board---------");
+            count++;
+            printboard(board);
+            return true;
+        }
+        for(int j = 0;j<board.length;j++){
+            if(isSafeH(board, row, j)){
+                board[row][j] = 'H';
+
+                if(NHorsep(board, row+1)){
+                    return true;
+                }
+
+                board[row][j] = '-';
+
+            }
+        }
+        return false;
     }
 
     public static void printboard(char board[][]) {
