@@ -21,27 +21,83 @@ public class Backtracking {
         // System.out.println("Total ways of N Horse "+count);
 
         // System.out.println(Gridways(0, 0, 3, 3));
-        int sudoko [][] = {
-            {0,0,8,0,0,0,0,0,0},
-            {4,9,0,1,5,7,0,0,2},
-            {0,0,3,0,0,4,1,9,0},
-            {1,8,5,0,6,0,0,2,0},
-            {0,0,0,0,2,0,0,6,0},
-            {9,6,0,4,0,5,3,0,0},
-            {0,3,0,0,7,2,0,0,4},
-            {0,4,9,0,3,0,0,5,7},
-            {8,2,7,0,0,9,0,1,3}
-        };
+        // int sudoko [][] = {
+        //     {0,0,8,0,0,0,0,0,0},
+        //     {4,9,0,1,5,7,0,0,2},
+        //     {0,0,3,0,0,4,1,9,0},
+        //     {1,8,5,0,6,0,0,2,0},
+        //     {0,0,0,0,2,0,0,6,0},
+        //     {9,6,0,4,0,5,3,0,0},
+        //     {0,3,0,0,7,2,0,0,4},
+        //     {0,4,9,0,3,0,0,5,7},
+        //     {8,2,7,0,0,9,0,1,3}
+        // };
 
-        if(sudoko(sudoko, 0, 0)){
-        System.out.println("Solution Exist :");
-        printsudko(sudoko);
-        }
-        else{
-            System.out.println("Solution doesn't Exist");
-        }
+        // if(sudoko(sudoko, 0, 0)){
+        // System.out.println("Solution Exist :");
+        // printsudko(sudoko);
+        // }
+        // else{
+        //     System.out.println("Solution doesn't Exist");
+        // }
         
 
+        int maze[][] = {
+            {1,0,0,0},
+            {1,1,0,1},
+            {0,1,0,0},
+            {1,1,1,1}
+        };
+        solvemaze(maze);
+
+
+    }
+
+    public static void printsol(int sol[][]){
+        for(int i = 0;i<sol.length;i++){
+            for(int j = 0;j<sol.length;j++){
+                System.out.print(sol[i][j]+" ");
+            }
+            System.out.println();
+        }
+    }
+
+    public static boolean isSafeMaze(int maze[][], int x, int y){
+        return (x >=0 && x < maze.length && y >= 0 && y <maze.length && maze[x][y] == 1);
+    }
+
+    public static boolean solvemazeutil(int maze [][], int x , int y, int sol[][]){
+        if(x==maze.length-1 && y == maze.length-1 && maze[x][y] == 1){
+            sol[x][y] = 1;
+            return true;
+        }
+        if(isSafeMaze(maze,x,y)==true){
+            if(sol[x][y] == 1){
+                return false;
+            }
+            sol[x][y] = 1;
+            if(solvemazeutil(maze, x+1, y, sol)){
+                return true;
+            }
+            if(solvemazeutil(maze, x, y+1, sol)){
+                return true;
+            }
+            sol[x][y] = 0;
+            return false;
+        }
+
+        return false;
+    }
+
+    public static boolean solvemaze (int maze[][]){
+        int sol [][] = new int [maze.length][maze.length];
+
+        if(solvemazeutil(maze, 0,0,sol) != true){
+            System.out.print("System doesn't exist");
+            return false;
+        }
+        printsol(sol);
+        return true;
     }
 
     public static void printsudko(int sudoko[][]){
