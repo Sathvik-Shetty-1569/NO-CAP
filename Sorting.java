@@ -3,8 +3,8 @@ public class Sorting {
     int arr[] = {5, 2, 8, 1, 3};
     //  bubblesorting(arr);
       //selectionsorting(arr);
-    // insertion(arr);
-    counting(arr);
+    insertion(arr);
+    // counting(arr);
     printarr(arr);
 
  }
@@ -35,14 +35,28 @@ public static void counting(int[] arr){
 }
  public static void insertion(int[] arr ){
     //-----------------------shifting method-------------------------
-    for(int i = 1;i<arr.length;i++){
+    // for(int i = 1;i<arr.length;i++){
+    //     int curr = arr[i];
+    //     int prev = i-1;
+    //     while(prev >=0 && arr[prev] > curr){
+    //         arr[prev+1] = arr[prev];
+    //         prev--;
+    //     }
+    //     arr[prev+1] = arr[curr];
+    // }
+    for(int i = 0;i<arr.length-1;i++){
         int curr = i;
-        int prev = i-1;
-        while(prev >=0 && arr[prev] > arr[curr]){
-            arr[prev+1] = arr[prev];
-            prev--;
+        int next = arr[i+1];
+    boolean count = false;
+
+        while( curr>=0 && next < arr[curr] ){
+            arr[curr+1] = arr[curr];
+            curr--;
+            count = true;
         }
-        arr[prev+1] = arr[curr];
+        if(count){
+        arr[curr+1] = next;
+        }
     }
 // -----------------swapping method-------------------
     //     for(int i = 1;i<arr.length;i++){

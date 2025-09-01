@@ -1,6 +1,6 @@
 public class Recurssion {
     public static void main(String args[]){
-        int n = 8;
+        int n = 3;
         // System.out.println(factorial(n));
         // reversenumber(n);
         // System.out.println();
@@ -12,14 +12,12 @@ public class Recurssion {
         // }
         int arr[] = {1,2,3,6,5,3};
         int i =0;
-        int key = 2;
-        int m = 3;
-        // System.out.println(checksortedarray(arr, i))
-        // System.out.print(firstoccurence(arr,i,key));
+        int key = 6;
+        // int m = 3;
+        // System.out.println(checksortedarray(arr, i));
+        System.out.print(firstoccurence(arr,i,key));
         // System.out.print(lastoccurence(arr, arr.length-1,key));
-        System.out.println(power(key,m));
-
-
+        // System.out.println(power(key,m));
 
     }
 

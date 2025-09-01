@@ -1,0 +1,96 @@
+import java.util.*;
+public class ArrayListds {
+    public static void main(String args[]){
+        // Operation();
+        // printarraylist();
+        // reversearraylist();
+        // maximumnumber();
+        Arraylist2D();
+    }
+
+    public static void Arraylist2D(){
+        ArrayList<ArrayList<Integer>> mainList = new ArrayList<>();
+        ArrayList<Integer> list1 = new ArrayList<>();
+         ArrayList<Integer> list2 = new ArrayList<>();
+
+         for(int i = 1;i<10;i++){
+            list1.add(i*2);
+            list2.add(i*3);
+
+         }
+         mainList.add(list1);
+         mainList.add(list2);
+         System.out.println(mainList);
+
+         for(int i = 0;i<mainList.size();i++){
+            ArrayList<Integer> currlist = mainList.get(i);
+            for(int j = 0;j<currlist.size();j++){
+                System.out.print(currlist.get(j)+" ");
+            }
+            System.out.println();
+         }
+
+    }
+
+    public static void maximumnumber(){
+          ArrayList<Integer> list = new ArrayList<>();
+        list.add(1);
+        list.add(2);
+        list.add(0,9);
+        list.add(1);
+        list.add(2);
+        list.add(3);
+
+        int max = Integer.MIN_VALUE;
+
+           for(int i = 0;i<list.size();i++){
+            if(list.get(i)>max){
+                max = list.get(i);
+            }
+        }
+        System.out.println("Maximum value in the Arraylist is "+max);
+
+    }
+
+    public static void Operation(){
+        ArrayList<Integer> list = new ArrayList<>();
+        list.add(1);
+        list.add(2);
+        list.add(0,9);
+        System.out.println(list);
+        System.out.println(list.get(1));
+        System.out.println(list.contains(9));
+        list.remove(1);
+        list.set(1,3);
+        System.out.println(list);
+        System.out.println(list.size());
+        Collections.sort(list);
+        Collections.sort(list,Collections.reverseOrder());
+    }
+
+    public static void reversearraylist(){
+         ArrayList<Integer> list = new ArrayList<>();
+        list.add(1);
+        list.add(2);
+        list.add(0,9);
+        list.add(1);
+        list.add(2);
+        list.add(3);
+        System.out.println(list);
+        for(int i = list.size()-1;i>=0;i--){
+            System.out.print(list.get(i)+" ");
+        }
+    }
+    public static void printarraylist(){
+        ArrayList<Integer> list = new ArrayList<>();
+        list.add(1);
+        list.add(2);
+        list.add(3);
+        
+        for(int i = 0;i<list.size();i++){
+            System.out.print(list.get(i)+" ");
+        }
+
+        
+    }
+}

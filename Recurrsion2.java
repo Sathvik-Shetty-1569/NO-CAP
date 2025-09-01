@@ -5,9 +5,9 @@ public class Recurrsion2 {
         boolean map [] = new boolean[26];
         // System.out.println(tilingproblem(5));
 
-        StringBuilder newstr = new StringBuilder("");
+        // StringBuilder newstr = new StringBuilder("");
         // removeduplicates(str,i,map,newstr);
-        // friendsPairing(4);
+        // System.out.println(friendsPairing(4));
         // printBinStrings(4,lastPlace,str)    
         int lastplace = 0;
         int n = 3;
@@ -27,6 +27,8 @@ public class Recurrsion2 {
          }
 
     }
+
+    
     public static void removeduplicates(String str, int i, boolean map[],StringBuilder newstr){
         if(i == str.length()){
             System.out.println(newstr);
@@ -44,6 +46,8 @@ public class Recurrsion2 {
         }
 
     }
+
+
     public static int friendsPairing(int n){
         if(n ==1 || n ==2){
             return n;
@@ -55,6 +59,7 @@ public class Recurrsion2 {
         int totalways = fnm1 + pairWays;
         return totalways;
     }
+
 
     public static int tilingproblem(int n){
         if(n == 0 || n ==1){

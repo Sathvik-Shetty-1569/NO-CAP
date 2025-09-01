@@ -2,19 +2,26 @@ import java.util.*;
 public class PracticeRecurrsion {
     static String digits[] ={"zero","one","two","three","four","five","six","seven","eight","nine"};
     public static void main(String args[]){
-        int arr [] = {3, 2, 4, 5, 6, 2, 7, 2, 2};
-        int key = 2;
-        // int indices []= occurrenceofTarget(arr,key,0,0);
+        // int arr [] = {3, 2, 4, 5, 6, 2, 7, 2, 2};
+        // int key = 2;
+        // printoccurrenceofTarget(arr, key);       
         // String str = "abc";
         // System.out.println(str.substring(1));
         // System.out.println(str.length());
         // // System.out.println(Arrays.toString(indices));
         // // printDigits(1968);
         // // lengthofString(str,0);
-        String str2 = "abcd";
-        // contigoussubstring(str2,0,0);
-        toh(3,"A","B","C");
+        // String str2 = "abcd";
+        // // contigoussubstring(str2,0,0);
+        // toh(3,"A","B","C");
 
+    }
+
+    public static void printoccurrenceofTarget(int arr[],int key){
+        int indices[] = occurrenceofTarget(arr, key, 0, 0);
+         for(int i = 0;i<indices.length;i++){
+            System.out.println(indices[i]+" ");
+        }
     }
 
     public static void toh(int n, String src, String hel, String des){
