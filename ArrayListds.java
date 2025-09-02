@@ -22,27 +22,27 @@ public class ArrayListds {
         height.add(7);
         
 
-        ArrayList<Integer> left = new ArrayList<>();
-        left.add(0,height.get(0));
-        for(int i = 1;i<height.size();i++){
-            left.add(i,Math.max(left.get(i-1), height.get(i)));
-        }
-        System.out.println(left);
+        // ArrayList<Integer> left = new ArrayList<>();
+        // left.add(0,height.get(0));
+        // for(int i = 1;i<height.size();i++){
+        //     left.add(i,Math.max(left.get(i-1), height.get(i)));
+        // }
+        // System.out.println(left);
 
-        int n = height.size();
+        // int n = height.size();
 
-        ArrayList<Integer> right = new ArrayList<>(Collections.nCopies(n, 0));
-        right.set(n-1, height.get(n-1)) ;
-        for(int i = n-2;i>=0;i--){
-            right.set(i,Math.max(right.get(i+1), height.get(i)));
-        }
-        System.out.println(right);
+        // ArrayList<Integer> right = new ArrayList<>(Collections.nCopies(n, 0));
+        // right.set(n-1, height.get(n-1)) ;
+        // for(int i = n-2;i>=0;i--){
+        //     right.set(i,Math.max(right.get(i+1), height.get(i)));
+        // }
+        // System.out.println(right);
 
         int max = Integer.MIN_VALUE;
             for(int i = 0 ;i<height.size()-1;i++){
                 int sum = 0;
                 for(int j = i+1; j<height.size();j++){
-                    sum = Math.min(left.get(i), right.get(j)) * (j-i);
+                    sum = Math.min(height.get(i), height.get(j)) * (j-i);
                 }
                 if(sum > max){
                     max = sum;
