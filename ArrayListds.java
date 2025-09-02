@@ -13,9 +13,33 @@ public class ArrayListds {
         // rotatedpairsum();
         // monotonic();
         // frequentnumber();
-        findlonely();
-
+        // findlonely();
+        beautifularray();
   
+    }
+
+    public static void beautifularray(){
+        int n = 4;
+
+        ArrayList<Integer> ans = new ArrayList<>();
+            ans.add(1);
+        for(int i = 2;i<=n;i++){
+            ArrayList <Integer> temp = new ArrayList<>(); 
+            for(Integer e : ans){
+                if(2*e<=n){
+                    temp.add(2*e);
+                }}
+                for(Integer e : ans){
+                if(2*e-1<=n){
+                    temp.add(2*e-1);
+                }
+            }
+
+            ans = temp;
+
+        }
+
+        System.out.println(ans);
     }
 
     public static void findlonely(){
