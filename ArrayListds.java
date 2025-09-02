@@ -7,7 +7,233 @@ public class ArrayListds {
         // maximumnumber();
         // Arraylist2D();
         // MostwaterinContainer();
-        MostwarterinContainer2pointer();
+        // MostwarterinContainer2pointer();
+        // pairSum();
+        // pairSum2();
+        // rotatedpairsum();
+        // monotonic();
+        // frequentnumber();
+        findlonely();
+
+  
+    }
+
+    public static void findlonely(){
+         ArrayList<Integer> arr = new ArrayList<>();
+        arr.add(3);
+        arr.add(5);
+        arr.add(4);
+        arr.add(3);
+        arr.add(0);
+        
+        Collections.sort(arr);
+        System.out.println(arr);
+        int n = arr.size();
+
+
+        ArrayList<Integer> list = new ArrayList<>();
+
+              for(int i = 1;i<arr.size()-1;i++){
+            if(arr.get(i-1)+1 < arr.get(i) && arr.get(i) + 1 < arr.get(i+1)){
+                list.add(arr.get(i));
+            }
+        }
+
+            if(arr.size() ==1){
+                list.add(arr.get(0));
+            }
+
+            if(arr.size() > 1){
+                if(arr.get(0)+1<arr.get(1)){
+            list.add(arr.get(0));
+                }
+                if(arr.get(n-2)+1<arr.get(n-1)){
+                    list.add(arr.get(n-1));
+                }
+        }
+       
+    
+     System.out.println(list);
+    }
+
+    public static void frequentnumber(){
+     ArrayList<Integer> arr = new ArrayList<>();
+        arr.add(3);
+        arr.add(5);
+        arr.add(4);
+        arr.add(3);
+        arr.add(5);
+        arr.add(3);
+        arr.add(4);
+
+        int key = 3;
+
+        int result [] = new int [1000];
+
+        for(int i = 0;i<arr.size()-1;i++){
+            if(arr.get(i) == key){
+            result[arr.get(i+1)-1]++;
+            }
+        }
+
+        int max = Integer.MIN_VALUE;
+        int ans = 0;
+        for(int i = 0;i<result.length;i++){
+            if(max < result[i]){
+                max = result[i];
+                ans = i+1;
+
+            }
+        }
+
+        System.out.println("Frequent Following number is "+ans);
+
+    }
+
+    public static void monotonic(){
+         ArrayList<Integer> arr = new ArrayList<>();
+       
+        arr.add(5);
+        arr.add(5);
+        arr.add(4);
+        arr.add(3);
+
+        boolean inc = true;
+        boolean dec = true;
+        for(int i = 0;i<arr.size()-1;i++){
+            if(arr.get(i)> arr.get(i+1)){
+                inc = false;
+            }
+            else if(arr.get(i)<arr.get(i+1)){
+                dec = false;
+            }
+
+        }
+
+        System.out.println(inc||dec);
+
+        
+
+
+    }
+
+    public static void rotatedpairsum(){
+     ArrayList<Integer> height = new ArrayList<>();
+       
+        height.add(4);
+        height.add(5);
+        height.add(6);
+        height.add(7);
+        height.add(8);
+        height.add(1);
+        height.add(2);
+        height.add(3);
+        int n = height.size();
+        int target = 8;
+       
+
+        int b = 0;
+
+        for(int i = 0;i<n;i++){
+            if(height.get(i)>height.get(i+1)){
+                b = i+1;
+                break;
+            }
+        }
+
+         int l = b;
+        int r = b-1;
+
+        while (l!= r) {
+
+            int sum = height.get(l)+ height.get(r);
+
+              if(sum == target){
+                System.out.println("The pairs are "+height.get(l) +" and "+ height.get(r));
+            }
+
+            if(height.get(l) + height.get(r)< target){
+                l++;
+            }
+            else{
+                r--;
+            }
+
+            if(l == n){
+                l = 0;
+            }
+             if(r < 0){
+                r = n-1;
+             }
+
+
+        }
+    }
+
+    public static void pairSum2(){
+
+         ArrayList<Integer> height = new ArrayList<>();
+        height.add(1);
+        height.add(2);
+        height.add(3);
+        height.add(4);
+        height.add(5);
+        height.add(6);
+        height.add(7);
+        height.add(8);
+        int n = height.size();
+        int target = 8;
+        int l = 0;
+        int r = n-1;
+
+        while(l<r){
+
+            int sum = height.get(l)+ height.get(r);
+
+            if(sum == target){
+                System.out.println("The pairs are "+height.get(l) +" and "+ height.get(r));
+            }
+
+            if(height.get(l) + height.get(r)< target){
+                l++;
+            }
+            else{
+                r--;
+            }
+            
+        }
+
+
+
+    }
+
+    public static void pairSum(){
+
+         ArrayList<Integer> height = new ArrayList<>();
+        height.add(1);
+        height.add(8);
+        height.add(6);
+        height.add(2);
+        height.add(5);
+        height.add(4);
+        height.add(8);
+        height.add(3);
+        height.add(7);
+                
+        int n = height.size();
+        int target = 8;
+
+
+        for(int i = 0;i<n-1;i++ ){
+
+            for(int j = i+1;j<n;j++){
+                int sum = height.get(i) + height.get(j);
+                if(target == sum){
+                    System.out.println("The pairs are "+height.get(i) +" and "+ height.get(j));
+                    break;
+                }
+            }
+        }
 
     }
 
