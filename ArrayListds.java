@@ -6,7 +6,7 @@ public class ArrayListds {
         // reversearraylist();
         // maximumnumber();
         // Arraylist2D();
-        MostwaterinContainer();
+        // MostwaterinContainer();
         MostwarterinContainer2pointer();
 
     }
@@ -44,6 +44,8 @@ public class ArrayListds {
             }
 
         }
+                    System.out.println("Maximum water in the container is "+max);
+
 
      }
 
