@@ -7,7 +7,45 @@ public class ArrayListds {
         // maximumnumber();
         // Arraylist2D();
         MostwaterinContainer();
+        MostwarterinContainer2pointer();
+
     }
+
+     public static void MostwarterinContainer2pointer(){
+        ArrayList<Integer> height = new ArrayList<>();
+        height.add(1);
+        height.add(8);
+        height.add(6);
+        height.add(2);
+        height.add(5);
+        height.add(4);
+        height.add(8);
+        height.add(3);
+        height.add(7);
+
+        int n = height.size();
+        int l = 0;
+        int r = n-1;
+        int max = Integer.MIN_VALUE;
+
+        while(l < r){
+
+            int h = Math.min(height.get(l), height.get(r));
+            int container = h * (r-l);
+
+            if(max < container){
+                max = container;
+            }
+            if(height.get(l)> height.get(r)){
+                r--;
+            }
+            else{
+                l++;
+            }
+
+        }
+
+     }
 
     public static void MostwaterinContainer(){
         ArrayList<Integer> height = new ArrayList<>();
@@ -21,22 +59,6 @@ public class ArrayListds {
         height.add(3);
         height.add(7);
         
-
-        // ArrayList<Integer> left = new ArrayList<>();
-        // left.add(0,height.get(0));
-        // for(int i = 1;i<height.size();i++){
-        //     left.add(i,Math.max(left.get(i-1), height.get(i)));
-        // }
-        // System.out.println(left);
-
-        // int n = height.size();
-
-        // ArrayList<Integer> right = new ArrayList<>(Collections.nCopies(n, 0));
-        // right.set(n-1, height.get(n-1)) ;
-        // for(int i = n-2;i>=0;i--){
-        //     right.set(i,Math.max(right.get(i+1), height.get(i)));
-        // }
-        // System.out.println(right);
 
         int max = Integer.MIN_VALUE;
             for(int i = 0 ;i<height.size()-1;i++){
