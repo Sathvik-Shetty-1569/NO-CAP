@@ -6,7 +6,7 @@ public class ArrayListds {
         // reversearraylist();
         // maximumnumber();
         // Arraylist2D();
-        // MostwaterinContainer();
+        MostwaterinContainer();
         // MostwarterinContainer2pointer();
         // pairSum();
         // pairSum2();
@@ -14,7 +14,7 @@ public class ArrayListds {
         // monotonic();
         // frequentnumber();
         // findlonely();
-        beautifularray();
+        // beautifularray();
   
     }
 
@@ -314,13 +314,13 @@ public class ArrayListds {
 
         int max = Integer.MIN_VALUE;
             for(int i = 0 ;i<height.size()-1;i++){
-                int sum = 0;
                 for(int j = i+1; j<height.size();j++){
-                    sum = Math.min(height.get(i), height.get(j)) * (j-i);
-                }
-                if(sum > max){
+                   int sum = Math.min(height.get(i), height.get(j)) * (j-i);
+                    if(sum > max){
                     max = sum;
                 }
+                }
+                
             }
 
             System.out.println("Maximum water in the container is "+max);
