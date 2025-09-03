@@ -20,9 +20,71 @@ public class LinkedList {
         System.out.println(ll.size);
         System.out.println(search(4));
         System.out.println(searchrecurssion(size, size, ll.head));
-        
+        ll.reverselist();
+        ll.printll();
+        System.out.println(ll.palindromecheck(ll.head));
 
         
+    }
+
+    public static boolean palindromecheck(Node head){
+        if(head == null || head.next == null){
+            return true;
+        }
+        Node prev = null;
+        Node curr = midfinder(head);
+        
+        while(curr!=null){
+            Node next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next;
+        }
+
+        Node r = prev;
+        Node l = head;
+        while(r!=null){
+            if(l.data != r.data){
+                return false;
+            }
+            l = l.next;
+            r = r.next;
+            
+        }
+
+        return true;
+
+        
+    }
+
+   public static Node midfinder(Node head) {
+    Node slow = head;
+    Node fast = head;
+    while (fast != null && fast.next != null) {
+        slow = slow.next;
+        fast = fast.next.next;
+    }
+    return slow;
+}
+
+
+    public static void reverselist(){
+        if(head == null){
+            System.out.println("Empty Linked List");
+            return;
+        }
+        Node temp = null;
+        Node newnode = head;
+        tail = head;
+        while(newnode != null){
+            Node next = newnode.next;
+           newnode.next = temp;
+           temp = newnode;
+           newnode = next;
+        }
+        head = temp;
+
+
     }
 
     public static int searchrecurssion(int key,int i,Node temp){
