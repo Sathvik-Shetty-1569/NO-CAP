@@ -14,10 +14,74 @@ public class CycleLinkedList {
         System.out.println(ll.cycledetect(ll.head));
         ll.removecycle(head);
         ll.printll();
+        ll.head = ll.mergesort(ll.head);
+        ll.printll();
 
         
     }
 
+    private static Node midfinder(Node head){
+        Node slow = head;
+        Node fast = head.next;
+
+        while(fast != null&&fast.next!=null ){
+            slow = slow.next;
+            fast = fast.next.next;
+
+        }
+
+        return slow;
+    }
+
+     public static Node mergesort(Node head){
+        if(head == null || head.next == null){
+            return head;
+        }
+        Node mid = midfinder(head);
+        Node rigNode = mid.next;
+        mid.next = null;
+
+        Node newleft = mergesort(head);
+        Node newright = mergesort(rigNode);
+
+        return merge(newleft,newright);
+    }
+
+
+    public static Node merge(Node head1, Node head2){
+        Node mergell = new Node(-1);
+        Node temp = mergell;
+
+        while(head1 != null && head2 !=null){
+            if(head1.data>=head2.data){
+                
+                temp.next = head2;
+                temp = head2;
+                head2 = head2.next;
+            }
+            else{
+                temp.next = head1;
+                temp = head1;
+                head1 = head1.next;
+            }
+        }
+
+        while(head1!=null){
+            temp.next = head1;
+            temp = head1;
+            head1 = head1.next;
+        }
+
+        while(head2!=null){
+            temp.next = head2;
+            temp = head2;
+            temp = head2.next;
+        }
+
+        
+
+        return mergell.next;
+    }
     public static void removecycle(Node head){
 
         Node slow = head;
