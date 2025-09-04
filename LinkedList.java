@@ -30,8 +30,50 @@ public class LinkedList {
         // l2.head.next.next = ll.head.next.next.next;
         
         // System.out.println(Intersectioncheck(ll.head, l2.head));
+
+        ll.DeleteNafterM(2, 2, ll.head);
+        ll.printll();
         
     }
+
+    public static void DeleteNafterM(int n, int m,Node head){
+
+        Node temp = head;
+        int remove = n;
+        int retain = m;
+        while(temp!= null){
+            
+            while(retain!=1&&temp!=null){
+                temp = temp.next;
+                retain--;
+            }
+
+            if(retain == 1 ){
+                Node temp2 = temp;
+                while (remove!=0 && temp2.next!=null) {
+                    temp2 = temp2.next;
+                    remove--;
+                }
+                if(temp2.next == null){
+                    return;
+                }
+               
+                temp.next = temp2.next;
+            }
+
+            retain = m;
+            remove = n;
+
+
+       
+        
+
+
+        }
+
+    }
+
+
 
     public static boolean Intersectioncheck(Node head1 , Node head2){
         Node temp = head1;
