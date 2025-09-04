@@ -13,7 +13,33 @@ public class ZigZagLinkedList {
         ll.head.next.next.next.next = new Node (5);
         ll.zigzag(head);
         ll.printll();
+        Node tail = ll.doubly(head);
+        ll.printprev(tail);
 
+    }
+
+    public void printprev(Node head){
+         if(head == null){
+            System.out.println("Linkedlist is Empty");
+        }
+        Node temp = head;
+        while(temp != null){
+            System.out.print(temp.data);
+            temp = temp.prev;
+            System.out.print(" --> ");
+        }
+        System.out.println("null");
+    }
+
+    public static Node doubly(Node head){
+        Node curr = head.next;
+        Node previ = head;
+        while(curr!=null){
+            curr.prev = previ;
+            previ = curr;
+            curr = curr.next;
+        }
+        return previ;
 
     }
 
@@ -80,10 +106,12 @@ public class ZigZagLinkedList {
     public static class Node{
     int data;
     Node next;
+    Node prev;
 
     public Node(int data){
         this.data = data;
         this.next = null;
+        this.prev = null;
     }
 }
 }
