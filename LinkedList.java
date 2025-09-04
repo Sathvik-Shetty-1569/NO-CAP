@@ -13,18 +13,39 @@ public class LinkedList {
         ll.addinmiddle(1,7);
         ll.printll();
         System.out.println(ll.size);
-        ll.removefirst();
+        // ll.removefirst();
         ll.printll();
-        ll.removelast();
+        // ll.removelast();
         ll.printll();
-        System.out.println(ll.size);
-        System.out.println(search(4));
-        System.out.println(searchrecurssion(size, size, ll.head));
-        ll.reverselist();
-        ll.printll();
-        System.out.println(ll.palindromecheck(ll.head));
+        // System.out.println(ll.size);
+        // System.out.println(search(4));
+        // System.out.println(searchrecurssion(size, size, ll.head));
+        // ll.reverselist();
+        // ll.printll();
+        // System.out.println(ll.palindromecheck(ll.head));
 
+        // LinkedList l2 = new LinkedList();
+        // l2.Addnodelast(1);
+        // l2.Addnodelast(2);
+        // l2.head.next.next = ll.head.next.next.next;
         
+        // System.out.println(Intersectioncheck(ll.head, l2.head));
+        
+    }
+
+    public static boolean Intersectioncheck(Node head1 , Node head2){
+        Node temp = head1;
+        while(temp!=null){
+            Node temp2 = head2;
+            while (temp2!= null) {
+                if(temp == temp2){
+                    return true;
+                }
+                temp2 = temp2.next;
+            }
+            temp = temp.next;
+        }
+        return false;
     }
 
     public static boolean palindromecheck(Node head){
