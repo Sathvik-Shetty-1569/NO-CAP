@@ -18,8 +18,36 @@ public class Stackjcf {
         // reversestring("abc");
         reversestack(ss);
         printstack(ss);
-        int stock[] = {100,80,60,70,60,85,100};
-        StackSpan(stock);
+        // int stock[] = {100,80,60,70,60,85,100};
+        // StackSpan(stock);
+
+        int arr[] = {6,8,0,1,3}; 
+        Nextgreaterelement(arr);
+    }
+
+    public static void Nextgreaterelement(int arr[]){
+    int nextgreater[] = new int[arr.length];
+    Stack<Integer> s = new Stack<>();
+    
+    for(int i = arr.length-1;i>=0;i--){
+        int curr = arr[i];
+        while(!s.isEmpty() && curr > arr[s.peek()]){
+            s.pop();
+        }
+        if(s.isEmpty()){
+            nextgreater[i] = -1;
+        }
+        else{
+            nextgreater[i] = s.peek();
+        }
+        s.push(i);
+
+    }
+
+     for(int i = 0;i<nextgreater.length;i++){
+        System.out.print(nextgreater[i]+" ");
+       }
+
     }
 
     public static void StackSpan(int stock[]){
