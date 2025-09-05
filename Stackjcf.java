@@ -21,8 +21,46 @@ public class Stackjcf {
         // int stock[] = {100,80,60,70,60,85,100};
         // StackSpan(stock);
 
-        int arr[] = {6,8,0,1,3}; 
-        Nextgreaterelement(arr);
+        // int arr[] = {6,8,0,1,3}; 
+        // Nextgreaterelement(arr);
+
+
+        String str = "{[()]}";
+        System.out.println(Valideparathesis(str));
+    }
+
+    public static boolean Valideparathesis(String str){
+
+        Stack<Character> s = new Stack<>(); 
+        for(int i = 0;i<str.length();i++){
+            char c = str.charAt(i);
+
+            if(c == '{' || c == '[' || c == '('){
+                s.push(c);
+            }else 
+            {
+                if(s.empty()){
+                    return false;
+                }
+            if( (s.peek() == '(' && c == ')') 
+            ||(s.peek() == '[' && c== ']')
+             ||( s.peek() == '{' && c=='}')){
+                
+                s.pop();
+            }
+            else{
+                return false;
+            }
+
+        }
+
+        }
+        if(s.isEmpty()){
+        return true;
+        }
+        else{
+            return false;
+        }
     }
 
     public static void Nextgreaterelement(int arr[]){
