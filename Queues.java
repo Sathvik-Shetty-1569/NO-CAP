@@ -1,5 +1,6 @@
 import java.util.LinkedList;
 import java.util.Queue;
+import java.util.Stack;
 public class Queues {
     public static void main(String args[]){
         String str = "aabccxb";
@@ -16,22 +17,35 @@ public class Queues {
         q.add(8);
         q.add(9);
         q.add(10);
-        Interleaving(q);
+        // Interleaving(q);
+        ReverseQueue(q);
     }
 
     public static void Interleaving(Queue<Integer>q1){
-
         int mid = q1.size()/2;
-
         Queue<Integer> q2 = new LinkedList<>(); 
         while(mid != 0){
             mid--;
             q2.add(q1.remove());
         }
-
         while(!q2.isEmpty()){
             q1.add(q2.remove());
             q1.add(q1.remove());
+        }
+        while(!q1.isEmpty()){
+            System.out.print(q1.remove()+" ");
+        }System.out.println();
+    }
+
+
+    public static void ReverseQueue(Queue<Integer>q1){
+        Stack <Integer> s = new Stack();
+        while(!q1.isEmpty()){
+            s.push(q1.remove());
+        }
+
+        while(!s.isEmpty()){
+            q1.add(s.pop());
         }
 
         while(!q1.isEmpty()){
