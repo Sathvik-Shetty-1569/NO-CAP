@@ -115,6 +115,7 @@ public class StackwithQueue {
         }
     } 
     public static void main(String args[]){
+
         // Pop q = new Pop();
         // q.add(3);
         // q.add(4);
@@ -125,6 +126,7 @@ public class StackwithQueue {
         // while(!q.isEmpty()){
         //     System.out.print(q.pop()+" ");
         // }System.out.println();
+
 
         Push q = new Push();
         q.add(3);
