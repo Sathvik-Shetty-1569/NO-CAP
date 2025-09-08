@@ -1,4 +1,5 @@
 import java.util.LinkedList;
+import java.util.PriorityQueue;
 import java.util.Queue;
 import java.util.Stack;
 public class Queues {
@@ -19,6 +20,46 @@ public class Queues {
         q.add(10);
         // Interleaving(q);
         ReverseQueue(q);
+        printbinary(6);
+        
+        int arr[]  = {4,6,2,3};
+        minlength(arr, arr.length);
+
+    }
+
+    public static void minlength(int arr[], int n){
+        PriorityQueue <Integer> pq = new PriorityQueue<>();
+
+        for(int i = 0;i<n;i++){
+            pq.add(arr[i]);
+        }
+        int res=0;
+        while(pq.size()>1){
+            int a = pq.poll();
+            int b = pq.poll();
+            res = res + a+b;
+            pq.add(a+b);
+        }
+        System.out.println("The Minimum cost is "+res);
+
+
+    }
+
+    public static void printbinary(int n){
+        Queue <String> q = new LinkedList<>();
+        q.add("1");
+
+        while(n!= 0){
+            String s1 = q.remove();
+            System.out.print(s1+" ");
+            q.add(s1 +"0");
+            q.add(s1+"1");
+            n--; 
+        }
+System.out.println();
+
+
+
     }
 
     public static void Interleaving(Queue<Integer>q1){
