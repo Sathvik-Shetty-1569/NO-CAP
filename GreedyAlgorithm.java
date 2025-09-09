@@ -14,8 +14,28 @@ public class GreedyAlgorithm {
         int value [] = {60,100, 120 };
         int W = 50;
         KnapSack(weight,value,W);
-        
+
+        int a[] = {2,4,6,3,0};
+        int b[] = {7,3,4,1,5};
+        absolutemindifference(a,b);
+
+
+
     }
+
+
+
+    public static void absolutemindifference(int a[], int b[]){
+        Arrays.sort(a);
+        Arrays.sort(b);
+        int min = 0;
+        for(int i = 0;i<a.length;i++){
+            min += Math.abs(a[i] - b[i]);
+        }
+        System.out.println(min);
+    }
+
+
 
     public static void SelectionCode(int start[], int end[]){
 
