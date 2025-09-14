@@ -1,8 +1,23 @@
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Comparator;
 
+ 
+
 public class GreedyAlgorithm {
+
+    public static class Jobs{
+    int deadline;
+    int id;
+    int profit;
+
+    Jobs(int id, int d, int p){
+        this.profit = p;
+        this.id = id;
+        this.deadline =d;
+    }
+}
     public static void main(String args[]){
 
         int start [] = {1,3,0,5,8,5};
@@ -25,6 +40,33 @@ public class GreedyAlgorithm {
         int price = 256;
         indiancoins(coins,price);
 
+        int jobsinfo[][] = {{4,10},{1,30},{1,40},{2,20}};
+        jobschedule(jobsinfo);
+
+    }
+
+    public static void jobschedule(int [][] jobsinfo){
+        ArrayList<Jobs> jobtable = new ArrayList<>();
+
+        for(int i = 0;i<jobsinfo.length;i++){
+            jobtable.add(new Jobs(i, jobsinfo[i][0], jobsinfo[i][1]));
+        }
+
+        Collections.sort(jobtable, (a,b)-> b.profit-a.profit);
+
+        int maxprofit=0;
+        int time = 0;
+        ArrayList<Integer>seq = new ArrayList<>();
+        for(int i = 0;i<jobtable.size();i++){
+            Jobs newjob = jobtable.get(i);
+            if(time< newjob.deadline){
+                maxprofit += newjob.profit;
+                seq.add(newjob.id);
+                time++;
+            }
+        }
+        System.out.println("Max Profit is "+maxprofit);
+        System.out.println("Sequenc of scheduling is "+seq);
     }
 
     public static void indiancoins(Integer coins[],int price){
