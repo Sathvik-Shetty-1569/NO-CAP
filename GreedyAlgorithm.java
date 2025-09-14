@@ -21,6 +21,27 @@ public class GreedyAlgorithm {
         int pairs[][] = {{5,24},{39,60},{5,28},{27,40},{50,90}};
         maxlenghtchair(pairs);
 
+        Integer coins[] = {1,2,5,10,20,50,100,200,500,2000};
+        int price = 256;
+        indiancoins(coins,price);
+
+    }
+
+    public static void indiancoins(Integer coins[],int price){
+        Arrays.sort(coins, Comparator.reverseOrder());
+        
+        ArrayList<Integer> maxcoin = new ArrayList<>();
+        int count = 0;
+        for(int i = 0;i<coins.length;i++){
+            if(coins[i]<=price){
+                    price = price - coins[i];
+                    maxcoin.add(coins[i]);
+                    count++;
+                }
+            
+        }
+        System.out.println("Maximum coin is "+count);
+        System.out.println(maxcoin);
     }
 
     public static void maxlenghtchair(int pairs[][]){
