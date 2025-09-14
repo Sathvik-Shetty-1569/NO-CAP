@@ -43,6 +43,46 @@ public class GreedyAlgorithm {
         int jobsinfo[][] = {{4,10},{1,30},{1,40},{2,20}};
         jobschedule(jobsinfo);
 
+        int n = 4;
+        int m = 6;
+        Integer vertical []={2,1,3,1,4};
+        Integer horizontal [] = {4,1,2};
+        chocolate(n, m, vertical, horizontal);
+
+    }
+
+    public static void chocolate(int n, int m, Integer[] vertical, Integer[] horizontal){
+
+        Arrays.sort(vertical, Comparator.reverseOrder());
+        Arrays.sort(horizontal, Comparator.reverseOrder());
+
+        int h = 0,v = 0;
+        int hp = 1, vp = 1;
+        int cost = 0;
+        while(h < horizontal.length && v< vertical.length ){
+            if(vertical[v]<horizontal[h]){
+                cost += (horizontal[h] * vp);
+                h++;
+                hp++;
+            }
+            else{
+                cost += (vertical[v] * hp);
+                v++;
+                vp++;
+            }
+        }
+
+        while(h<horizontal.length){
+            cost+= (horizontal[h] * vp);
+            h++;
+        }
+        while(v<horizontal.length){
+            cost += (vertical[v] * hp);
+            v++;
+        }
+
+        System.out.println("The Final minimum cost for cutting the Chocolate is "+cost);
+
     }
 
     public static void jobschedule(int [][] jobsinfo){
