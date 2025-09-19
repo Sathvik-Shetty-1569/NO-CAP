@@ -2,6 +2,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.*;
 
  
 
@@ -49,6 +50,52 @@ public class GreedyAlgorithm {
         Integer horizontal [] = {4,1,2};
         chocolate(n, m, vertical, horizontal);
 
+        String str = "LRRRRLLRLLRL";
+        int l = str.length();
+        maximumBalanced(str, n);
+
+        System.out.println(kthodd(-10, 10, 5));
+    }
+
+    public static int kthodd(int L, int R, int k){
+        if(k < 0){
+            return 0;
+        }
+        if((R&1) > 0){
+            int count =(int) Math.ceil(R-L+1)/2;
+            if (k > count){
+            return 0;
+            }
+            else{
+                return (R-2*k+2);
+            }
+        }
+        else{
+            int count = (R-L+1)/2;
+            if (k > count){
+            return 0;
+            }
+            else{
+                return (R-2*k+1);
+            }
+        }
+    }
+    public static void maximumBalanced(String str, int n){
+
+        int r = 0, l= 0, ans = 0;
+
+        for(int i = 0;i<n;i++){
+            if(str.charAt(i) == 'L'){
+                ++l;
+            }
+            else {
+                ++r;
+            }
+            if(l==r){
+                ++ans;
+            }
+        }
+        System.out.println("Maximum Balanced is "+ans);
     }
 
     public static void chocolate(int n, int m, Integer[] vertical, Integer[] horizontal){
