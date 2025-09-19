@@ -52,9 +52,35 @@ public class GreedyAlgorithm {
 
         String str = "LRRRRLLRLLRL";
         int l = str.length();
-        maximumBalanced(str, n);
+        maximumBalanced(str, l);
 
         System.out.println(kthodd(-10, 10, 5));
+
+        smallestlexicograpghic(44, 6);
+    }
+
+    public static void smallestlexicograpghic(int sum, int n){
+        char arr[] = new char[n];
+        Arrays.fill(arr,'a');
+
+        for(int i = n-1;i>=0;i--){
+            sum -= i;
+            if(sum >=0){
+            if(sum >= 26){
+                arr[i] = 'z';
+                sum -= 26;
+            }else{
+                arr[i] = (char) (97+ sum-1);
+                sum -= arr[i] - 'a' +1; 
+            }
+        }
+        else{
+            break;
+        }
+            sum+= i;
+        }
+            System.out.println(Arrays.toString(arr));
+
     }
 
     public static int kthodd(int L, int R, int k){
@@ -86,13 +112,14 @@ public class GreedyAlgorithm {
 
         for(int i = 0;i<n;i++){
             if(str.charAt(i) == 'L'){
-                ++l;
+                l++;
             }
-            else {
-                ++r;
+            else if(str.charAt(i)=='R'){
+                r++;
             }
+
             if(l==r){
-                ++ans;
+                ans++;
             }
         }
         System.out.println("Maximum Balanced is "+ans);
