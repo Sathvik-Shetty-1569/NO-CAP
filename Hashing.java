@@ -6,7 +6,40 @@ public class Hashing {
     //    itteratehashmap(hm);
         // Linkedlisthashmap();
         // treeMap();
-        MajorityElemente();
+        // MajorityElemente();
+        ValidAnagrams();
+    }
+
+    public static void ValidAnagrams(){
+        String s = "care";
+        String t = "race";
+        int r = 0;
+        HashMap<Character , Integer> hm=new HashMap<>(); 
+        for(int i = 0;i<s.length();i++){
+            char ch = s.charAt(i);
+            hm.put(ch, hm.getOrDefault(ch,0)+1);
+        }
+
+        for(int i = 0;i<t.length();i++){
+            char ch = t.charAt(i);
+            if(hm.containsKey(ch)){
+                hm.put(ch, hm.get(ch)-1);
+            }else{
+                r = 1;
+                System.out.println("Invalid Anagrams");
+                break;
+            }
+            if(hm.get(ch) == 0){
+                hm.remove(ch);
+            }
+        }
+        if(r == 0){
+        if(hm.isEmpty()){
+            System.out.println("Valid Anagrams");
+        }else{
+            System.out.println("Invalid Anagrams");
+        }
+    }
     }
 
     public static void MajorityElemente(){
@@ -15,7 +48,8 @@ public class Hashing {
 
         HashMap<Integer,Integer> hm = new HashMap<>();
         for(int i = 0;i<nums.length;i++){
-            hm.put(nums[i], hm.get(nums[i]) == null? 1 : hm.get(nums[i])+1);
+            // hm.put(nums[i], hm.get(nums[i]) == null? 1 : hm.get(nums[i])+1);
+            hm.put(nums[i], hm.getOrDefault(nums[i], 0)+1);
         }
         System.out.println(hm);
         Set<Integer> key = hm.keySet();
