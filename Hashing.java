@@ -3,8 +3,46 @@ public class Hashing {
     public static void main(String args[]){
         HashMap<String, Integer> hm = new HashMap<>();
     //    operation(hm);
-       itteratehashmap(hm);
+    //    itteratehashmap(hm);
+        // Linkedlisthashmap();
+        // treeMap();
+        MajorityElemente();
+    }
 
+    public static void MajorityElemente(){
+        int nums[] = {1,2,3,2,4,2,4,5,3,2,4,2,1,2};
+        int freq = nums.length/3;
+
+        HashMap<Integer,Integer> hm = new HashMap<>();
+        for(int i = 0;i<nums.length;i++){
+            hm.put(nums[i], hm.get(nums[i]) == null? 1 : hm.get(nums[i])+1);
+        }
+        System.out.println(hm);
+        Set<Integer> key = hm.keySet();
+
+        for(Integer k : key){
+            if(hm.get(k) > freq){
+                System.out.println(k+"="+hm.get(k));
+            }
+        }
+    }
+
+    public static void treeMap(){
+        TreeMap <String, Integer> tm = new TreeMap<>();
+        tm.put("India", 140);
+        tm.put("China", 130);
+        tm.put("USA", 100);
+        tm.put("Russia",200);
+        System.out.println(tm);
+    }
+
+    public static void Linkedlisthashmap(){
+        LinkedHashMap <String, Integer> hm = new LinkedHashMap<>();
+        hm.put("India", 140);
+        hm.put("China", 130);
+        hm.put("USA", 100);
+        hm.put("Russia",200);
+        System.out.println(hm);
     }
 
     public static void itteratehashmap(HashMap<String, Integer> hm){
@@ -12,6 +50,7 @@ public class Hashing {
         hm.put("India",140);
         hm.put("USA", 100);
         hm.put("Russia",200);
+
 
         Set<String> key = hm.keySet();
         for(String k: key){
