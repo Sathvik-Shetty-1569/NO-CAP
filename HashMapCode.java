@@ -28,7 +28,7 @@ public class HashMapCode {
             }
         }
 
-        public int hashcode(K key){
+        public int hashing(K key){
             int bi = key.hashCode();
             return Math.abs(bi) % N;
            
@@ -48,7 +48,7 @@ public class HashMapCode {
             return -1;
         }
         public void put(K key, V value){
-            int bi = hashCode();
+            int bi = hashing(key);
             int di = SearchKey(key, bi);
 
             if(di != -1){
@@ -83,7 +83,7 @@ public class HashMapCode {
         }
 
         public boolean containskey(K key){
-            int bi = hashCode();
+            int bi = hashing(key);
             int di = SearchKey(key, bi);
 
             if(di != -1){
@@ -132,6 +132,13 @@ public class HashMapCode {
     }
     public static void main(String args[]){
         HashMap<String, Integer> hm = new HashMap<>();
+        hm.put("India", 150);
+        hm.put("China", 140);
+
+        ArrayList<String> keys = hm.keyset();
+        for(String key : keys){
+            System.out.println(key);
+        }
 
     }
 }
