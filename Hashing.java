@@ -7,7 +7,7 @@ public class Hashing {
         // Linkedlisthashmap();
         // treeMap();
         // MajorityElemente();
-        ValidAnagrams();
+        // ValidAnagrams();
     }
 
     public static void ValidAnagrams(){
