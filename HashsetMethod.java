@@ -6,7 +6,59 @@ public class HashsetMethod{
         // linkedhashset();
         // treeset();
         // distinctelement();
-        unionandintersection();
+        // unionandintersection();
+        // itinearyTicket();
+        largestsubarraysumupto0();
+
+    }
+
+    public static void largestsubarraysumupto0(){
+        HashMap<Integer,Integer> map = new HashMap<>();
+        int arr[] = {15,-2,2,-8,1,7,-15,10,23};
+
+        int sum = 0;
+        int len = 0;
+        map.put(0,0);
+        for(int j = 0;j<arr.length;j++){
+            sum += arr[j];
+            if(map.containsKey(sum)){
+                len = Math.max(len, j-map.get(sum));
+            }else{
+                map.put(sum, j);
+            }
+        }
+
+        System.out.println("The lenght of Largest subarray with sum = 0 is "+len);
+
+    }
+
+    public static void itinearyTicket(){
+        HashMap<String,String> map = new HashMap<>();
+        map.put("Chennai", "Delhi");
+        map.put("Mumbai","Banglore");
+        map.put("Banglore","Chennai");
+        HashMap<String,String> Revmap = new HashMap<>();
+
+
+        String start = "";
+        for(String e : map.keySet()){
+           Revmap.put(map.get(e), e);
+        }
+
+
+        for(String e : map.keySet()){
+           if(!Revmap.containsKey(e)){
+            start = e;
+           }
+        }
+
+        for(String e: map.keySet()){
+            System.out.print(start);
+            System.err.println("->"+map.get(start));
+            start = map.get(start);
+        }
+
+
     }
 
     public static void unionandintersection(){
