@@ -9,8 +9,29 @@ public class HashsetMethod{
         // unionandintersection();
         // itinearyTicket();
         // largestsubarraysumupto0();
-        subarraysumequaltok();
+        // subarraysumequaltok();
+        arrayofpositionoftarget();
 
+    }
+
+    public static void arrayofpositionoftarget(){
+        HashMap<Integer,Integer> hm = new HashMap<>();
+        hm.put(0,0);
+        int t = 9;
+
+        int arr [] = {2,7,11,15};
+        int sum = 0;
+        int result[] = new int[2];
+        for(int i = 0;i<arr.length;i++){
+            sum += arr[i];
+            hm.put(sum,i);
+
+            if(hm.containsKey(t-arr[i])){
+                result[1] = hm.get(sum);
+                result[0] = hm.get(sum-arr[i]);
+            }
+        }
+        System.out.println(Arrays.toString(result));
     }
 
     public static void subarraysumequaltok(){
