@@ -18,6 +18,25 @@ import java.util.PriorityQueue;
     }
 
 }
+
+
+
+ class Cars implements Comparable<Cars>{
+    int distance;
+    int indx;
+
+    public  Cars( int distance, int indx){
+        this.indx = indx;
+        this.distance = distance;
+    }
+
+    @Override
+    public int compareTo(Cars c2){
+        return this.distance - c2.distance;
+    }
+
+}
+
 public class Heaps {
     public static void main(String args[]){
         PriorityQueue<Students> pq = new PriorityQueue<>(Comparator.reverseOrder());
@@ -30,9 +49,27 @@ public class Heaps {
             pq.remove();
         }
 
-        HeapSort();
+        // HeapSort();
+        KCarsNearby();
+        
 
+    }
 
+    public static void KCarsNearby(){
+        int points[][] = {{1,2},{1,4},{-2,5},{2,-4}};
+        int k = 2;
+
+        PriorityQueue<Cars> pq = new PriorityQueue<>();
+
+        for(int i = 0;i<points.length;i++){
+            int dist = (int)Math.sqrt(points[i][0] * points[i][0] + points[i][1]*points[i][1]);
+            pq.add(new Cars(dist,i));
+        }
+
+        for(int i = 0;i<k;i++){
+            System.out.println("C"+pq.peek().indx + "->"+pq.peek().distance);
+            pq.remove();
+        }
     }
 
     public static void heapify(int i, int size,int arr[]){
