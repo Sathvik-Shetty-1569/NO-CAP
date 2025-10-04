@@ -1,5 +1,45 @@
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.PriorityQueue;
+
+
+class Window implements Comparable<Window>{
+    int indx;
+    int num;
+
+    public Window(int num, int indx){
+        this.num = num;
+        this.indx = indx;
+    }
+
+    public int compareTo(Window w2){
+        return w2.num - this.num;
+    }
+}
+
+class Soldiers implements Comparable<Soldiers>{
+    int total;
+    int indx;
+
+    public Soldiers(int total,int indx){
+        this.total = total;
+        this.indx = indx;
+    }
+
+    @Override
+    public int compareTo(Soldiers s2){
+        if(this.total == s2.total){
+            return this.indx - s2.indx;
+        }else{
+        return this.total - s2.total;
+        }
+    }
+
+}
+
+
+
 
  class Students implements Comparable<Students>{
     String name ;
@@ -18,7 +58,6 @@ import java.util.PriorityQueue;
     }
 
 }
-
 
 
  class Cars implements Comparable<Cars>{
@@ -50,9 +89,82 @@ public class Heaps {
         }
 
         // HeapSort();
-        KCarsNearby();
+        // KCarsNearby();
+        // ConnectNRope();        
+        // WeakestSoldier();
+        SlidingWindow();
+
+    }
+
+    public static void SlidingWindow(){
+        int arr[] = {1,3,-1,-3,5,3,6,7};
+        PriorityQueue<Window> pq = new PriorityQueue<>();
+        int k = 3;
+        ArrayList<Integer> res = new ArrayList<>();
+        int n = arr.length-k+1;
+
+        for(int i = 0;i<k;i++){
+            pq.add(new Window(arr[i], i));
+        }
+
+        for(int i = k;i<arr.length;i++){
+            while(pq.size()>0 && pq.peek().indx <= (i-k) ){
+                pq.remove();
+            }
+            pq.add(new Window(arr[i], i));
+            res.add(pq.peek().num);
+        }
+
+        System.out.println(res);
         
 
+    }
+
+    public static void WeakestSoldier(){
+        int arr[][]={
+            {1,0,0,0},
+            {1,1,1,1},
+            {1,0,0,0},
+            {1,0,0,0}
+        };
+        PriorityQueue<Soldiers> pq = new PriorityQueue<>();
+
+        for(int i = 0;i<arr.length;i++){
+            int count = 0;
+            for(int j = 0;j<arr.length;j++){
+                if(arr[i][j] == 1){
+                    count ++;
+                }
+            }
+            int sum = count;
+            pq.add(new Soldiers(sum, i));
+        }
+        int k = 2;
+        for(int i = 0;i<k;i++){
+            System.out.println(pq.remove().indx);
+        }
+    }
+
+    public static void ConnectNRope(){
+        int ropes []= {2,3,3,4,6};
+
+        PriorityQueue<Integer> pq = new PriorityQueue<>();
+        for(int i = 0;i<ropes.length;i++){
+            pq.add(ropes[i]);
+        }
+        int cost = 0;
+        while(pq.size()>1){
+
+            int sum1 = pq.remove();
+            int sum2 = pq.remove();
+            
+
+            int tsum = sum1+sum2;
+            cost += tsum;
+            pq.add(tsum);
+        }
+
+        System.out.println("Minimum Rope Cost is "+cost);
     }
 
     public static void KCarsNearby(){
