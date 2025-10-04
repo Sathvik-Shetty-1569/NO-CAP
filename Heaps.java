@@ -107,7 +107,8 @@ public class Heaps {
             pq.add(new Window(arr[i], i));
         }
 
-        for(int i = k;i<arr.length;i++){
+
+        for(int i = k-1;i<arr.length;i++){
             while(pq.size()>0 && pq.peek().indx <= (i-k) ){
                 pq.remove();
             }
