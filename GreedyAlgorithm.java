@@ -53,9 +53,7 @@ public class GreedyAlgorithm {
         String str = "LRRRRLLRLLRL";
         int l = str.length();
         maximumBalanced(str, l);
-
         System.out.println(kthodd(-10, 10, 5));
-
         smallestlexicograpghic(44, 6);
     }
 
@@ -106,10 +104,9 @@ public class GreedyAlgorithm {
             }
         }
     }
+
     public static void maximumBalanced(String str, int n){
-
         int r = 0, l= 0, ans = 0;
-
         for(int i = 0;i<n;i++){
             if(str.charAt(i) == 'L'){
                 l++;
@@ -125,6 +122,7 @@ public class GreedyAlgorithm {
         System.out.println("Maximum Balanced is "+ans);
     }
 
+    
     public static void chocolate(int n, int m, Integer[] vertical, Integer[] horizontal){
 
         Arrays.sort(vertical, Comparator.reverseOrder());

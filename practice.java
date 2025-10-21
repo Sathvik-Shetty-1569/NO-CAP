@@ -1,28 +1,28 @@
+import java.util.Arrays;
+
 public class practice {
     public static void main(String args[]) {
-        int arr[] = {3, 4, 2, 1, 5};
-        bubblesorting(arr);
-        printarr(arr);
+
+    int arr []= {4,2, 0,6,3,2,5};
+    int l[] = new int[arr.length];
+    int r[] = new int[arr.length];
+
+    l[0] = arr[0];
+    for(int i = 1;i<arr.length;i++){
+        l[i] = Math.max(arr[i], l[i-1]);
+    }
+     r[arr.length-1] = arr[arr.length-1];
+    for(int i = arr.length-2;i>=0;i--){
+        r[i] = Math.max(arr[i], r[i+1]);
     }
 
-   
+    int tpw =0;
 
-    public static void bubblesorting(int arr[]) {
-        for (int k = arr.length - 1; k > 0; k--) {
-            for (int i = 0; i < k; i++) {
-                if (arr[i] > arr[i + 1]) {
-                    int temp = arr[i];
-                    arr[i] = arr[i + 1];
-                    arr[i + 1] = temp; 
-                }
-            }
-        }
+    for(int i = 0;i<arr.length;i++){
+        int height = Math.min(l[i],r[i]);
+        tpw = tpw + (height - arr[i]);
     }
-
-
-    public static void printarr(int arr[]) {
-        for (int i = 0; i < arr.length; i++) {
-            System.out.print(arr[i] + " ");
-        }
+    System.out.println(tpw);
     }
 }
+   

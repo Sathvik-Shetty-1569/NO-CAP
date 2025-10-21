@@ -1,23 +1,44 @@
+import java.util.Arrays;
 import java.util.Scanner;
 
 public class arrays {
     public static void main(String[] args) {
-        int arr[] = { 0, 1, 2, -3, 4, -5,7 ,9 };
+        int arr[] = { 0, 1, 2, -3, 4, -5, 7, 9 };
         int key = 0;
         // binearySearch(arr, key);
         // reverseArray(arr);
         // pairSum(arr);
         // subarray(arr);
-        maxsubarray(arr);
+        // maxsubarray(arr);
         // kadanesmaxsubarraysum(arr);
         // prefixmaxsubarraysum(arr);
-        // System.out.print(roatatedarray(arr, key));
+        // System.out.print(roatatedarray(key));
         // System.out.println(distinctint(arr));
-
+        stockprice();
     }
 
-    public static int roatatedarray(int nums[], int target) {
+    public static void stockprice(){
 
+        int arr[] = {7,1,5,3,6,4};
+        int buy = Integer.MAX_VALUE;
+        int maxprofit = Integer.MIN_VALUE;
+        for(int i = 0;i<arr.length;i++){
+            if(buy > arr[i]){
+                buy = arr[i];
+            }else{
+                int sp = arr[i] - buy;
+                if(maxprofit < sp){
+                    maxprofit = sp;
+                }
+            }
+        }
+        System.out.println("Maximum Profit is "+maxprofit);
+    }
+
+
+    public static int roatatedarray( int target) {
+
+        int nums[] = {4,  5, 6, 7, 0, 1, 2};
         int l = 0;
         int r = nums.length - 1;
 
@@ -87,7 +108,8 @@ public class arrays {
         //     }
         //  }
         System.out.print("Max Subarray sum is " + max);
-        
+    
+
     }
 
     public static void prefixmaxsubarraysum(int arr[]) {
@@ -95,26 +117,24 @@ public class arrays {
 
         int pre[] = new int[arr.length];
         pre[0] = arr[0];
-        int cursum = 0;
-        int max = 0;
-        // System.out.print(pre[0]+" ");
+        int cursum ;
+        int max = Integer.MIN_VALUE;
         for (int i = 1; i < arr.length; i++) {
             pre[i] = pre[i - 1] + arr[i];
-            // System.out.print(pre[i]+" ");
         }
-        // System.out.println();
+        System.out.println(Arrays.toString(pre));
 
         for (int i = 0; i < arr.length - 1; i++) {
 
-            for (int j = i + 1; j < arr.length; j++) {
-                cursum = i == 0 ? pre[j] : pre[j] - pre[i - 1];
-                // System.out.print(cursum+" ");
+            for (int j = i; j < arr.length; j++) {
+                cursum = i == 0 ? pre[j] : pre[j] - pre[i-1];
+                System.out.print(cursum+" ");
 
                 if (max < cursum) {
                     max = cursum;
                 }
             }
-            // System.out.println();
+            System.out.println();
 
         }
         System.out.print("Max Subarray sum is " + max);
@@ -132,7 +152,6 @@ public class arrays {
                 if (max < sum) {
                     max = sum;
                 }
-
             }
         }
         System.out.println("Max Subarray Sum is " + max);
@@ -143,8 +162,8 @@ public class arrays {
             for (int j = i + 1; j < arr.length; j++) {
                 System.out.print("(" + arr[i] + "," + arr[j] + ")");
             }
+            System.out.println();
         }
-        System.err.println();
     }
 
     public static void subarray(int[] arr) {
@@ -175,9 +194,11 @@ public class arrays {
             start++;
             end--;
         }
+
         for (int i = 0; i < arr.length; i++) {
-            System.out.print(arr[i]);
+            System.out.print(arr[i]+" ");
         }
+
     }
 
     public static void binearySearch(int[] arr, int key) {
