@@ -14,7 +14,7 @@ public class arrays {
         // prefixmaxsubarraysum(arr);
         // System.out.print(roatatedarray(key));
         // System.out.println(distinctint(arr));
-        stockprice();
+        // stockprice();
     }
 
     public static void stockprice(){
@@ -201,7 +201,9 @@ public class arrays {
 
     }
 
-    public static void binearySearch(int[] arr, int key) {
+    public static void binearySearch() {
+        int arr[]= {3,4,7,8,9};
+        int key = 7;
         int start = 0;
         int end = arr.length - 1;
         boolean found = false;

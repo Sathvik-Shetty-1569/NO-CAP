@@ -3,26 +3,41 @@ import java.util.Arrays;
 public class practice {
     public static void main(String args[]) {
 
-    int arr []= {4,2, 0,6,3,2,5};
-    int l[] = new int[arr.length];
-    int r[] = new int[arr.length];
+        int arr[] = {4,  5, 6, 7, 0, 1, 2};
+        int n = arr.length;
+    int l = 0;
+    int r = n-1;
+    int target = 4;
+    int count = 0;
 
-    l[0] = arr[0];
-    for(int i = 1;i<arr.length;i++){
-        l[i] = Math.max(arr[i], l[i-1]);
+    while(l<=r){
+        int mid = l + (r-l)/2;
+        if(arr[mid] == target){
+            count = 1;
+            System.out.println(mid);
+            break;
+        }
+        else if(arr[l]<arr[mid] ){
+            if(arr[l]<=target && target<arr[mid]){
+                r = mid-1;
+            }
+            else{
+                l = mid+1;
+            }
+        }
+        else{
+            if(arr[mid]<target && target<=arr[r]){
+                l = mid+1;
+            }
+            else{
+                r = mid-1;
+            }
+        }
     }
-     r[arr.length-1] = arr[arr.length-1];
-    for(int i = arr.length-2;i>=0;i--){
-        r[i] = Math.max(arr[i], r[i+1]);
+    
+    if(count ==0){
+        System.out.println("Target Nowhere to be found !!");
     }
-
-    int tpw =0;
-
-    for(int i = 0;i<arr.length;i++){
-        int height = Math.min(l[i],r[i]);
-        tpw = tpw + (height - arr[i]);
-    }
-    System.out.println(tpw);
     }
 }
    
