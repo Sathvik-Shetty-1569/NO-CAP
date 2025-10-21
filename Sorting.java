@@ -33,7 +33,7 @@ public static void counting(int[] arr){
     }
 
 }
- public static void insertion(int[] arr ){
+ public static void insertion(int[] arr ){/*it is sorted and unsorted array */
     //-----------------------shifting method-------------------------
     // for(int i = 1;i<arr.length;i++){
     //     int curr = arr[i];
@@ -71,7 +71,7 @@ public static void counting(int[] arr){
     // }
  }
 
- public static void selectionsorting(int[] arr) {
+ public static void selectionsorting(int[] arr) {/*pick the smallest element then add this at the beginning of the array */
     
    for(int i = 0;i<arr.length-1;i++){
     int min = i;
@@ -94,7 +94,7 @@ public static void counting(int[] arr){
     System.out.println();
  }
 
- public static void bubblesorting(int[] arr) {
+ public static void bubblesorting(int[] arr) {/* in this sorting continous swapping of the largest of element is done like bubble */
     int n = arr.length;
     for(int k = n; k>1; k--){
         boolean swapped = false;

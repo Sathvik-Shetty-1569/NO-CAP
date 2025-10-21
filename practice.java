@@ -5,39 +5,20 @@ public class practice {
 
         int arr[] = {4,  5, 6, 7, 0, 1, 2};
         int n = arr.length;
-    int l = 0;
-    int r = n-1;
-    int target = 4;
-    int count = 0;
+        int curr ;
+        boolean count = false;
+        int next;
+       for(int i = 1;i<arr.length;i++){
+        next = arr[i];
+        curr = i-1;
+        while(curr>=0 && next<arr[curr] ){
+            arr[curr+1] = arr[curr];
+            curr--;
+        }
+            arr[curr+1] = next;
+       }
 
-    while(l<=r){
-        int mid = l + (r-l)/2;
-        if(arr[mid] == target){
-            count = 1;
-            System.out.println(mid);
-            break;
-        }
-        else if(arr[l]<arr[mid] ){
-            if(arr[l]<=target && target<arr[mid]){
-                r = mid-1;
-            }
-            else{
-                l = mid+1;
-            }
-        }
-        else{
-            if(arr[mid]<target && target<=arr[r]){
-                l = mid+1;
-            }
-            else{
-                r = mid-1;
-            }
-        }
-    }
-    
-    if(count ==0){
-        System.out.println("Target Nowhere to be found !!");
-    }
+        System.out.println(Arrays.toString(arr));
     }
 }
    

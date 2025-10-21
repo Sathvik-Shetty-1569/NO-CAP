@@ -1,5 +1,6 @@
-//rotated array......(Arrays)
-//trapping water......(Arrays)
-//stock&price.....(Arrays)
-//triplets....(Array)
+//rotated array......(Arrays)--------------------completed
+//trapping water......(Arrays)-------------------completed
+//stock&price.....(Arrays)-----------------------remaining
+//triplets....(Array)------------------------------remaining
+//Sorting --------------------------remaining
 
