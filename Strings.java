@@ -1,3 +1,5 @@
+import java.util.Arrays;
+
 public class Strings {
     public static void main(String args[]){
         String str = "WNEENESENNN";
@@ -6,7 +8,7 @@ public class Strings {
         String str3 = "hi my name is sathvik shetty";
         String str4 = "aabbcd";
 
-        System.out.println(str1.compareTo(str2));
+        // System.out.println(str1.compareTo(str2));
 
         // palindrome(str);
         // largeststring(str1,str2);
@@ -14,6 +16,40 @@ public class Strings {
 
         // System.out.println(Uppercasefirstletter(str3));
         // System.out.println(CompressString(str4));
+            Anagrams();
+    }
+
+    public static void Anagrams(){
+        String str1 = "heart";
+        String str2 = "earth";
+
+        str1.replace(" ", "");
+
+        if(str1.length()== str2.length()){
+
+        str1 = str1.toLowerCase();
+        str2 = str2.toLowerCase();
+        
+        char string1 [] = str1.toCharArray();
+        char string2 [] = str2.toCharArray();
+
+        Arrays.sort(string1);
+        Arrays.sort(string2);
+        
+        boolean value = Arrays.equals(string2, string1);
+
+        if(value){
+        System.out.println("Given Strings are Anagrams");    
+        }
+        else{
+        System.out.println("Given Strings are not Anagrams");
+        }
+    }
+        else{
+            System.out.println("Given Strings are not Anagrams");
+        }
+
+
     }
 
     public static String CompressString(String str){
@@ -37,10 +73,11 @@ public class Strings {
 
     public static String Uppercasefirstletter(String str3){
         StringBuilder str = new StringBuilder("");
+        char c = str3.charAt(0);
         str.append(Character.toUpperCase(str3.charAt(0)));
 
         for(int i = 1;i<str3.length();i++){
-            if(str3.charAt(i) == ' ' && i< str3.length()-1){
+            if(i< str3.length()-1 && str3.charAt(i) == ' ' ){
                 str.append(str3.charAt(i));
                 i++;
                 str.append(Character.toUpperCase(str3.charAt(i)));
