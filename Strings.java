@@ -19,6 +19,27 @@ public class Strings {
         // Anagrams();
         // CountVowels();
         // System.out.println(reverseStringrecurrsion("Abcd"));
+        reverseString("kivhtaS");
+    }
+
+    public static void reverseString(String s){
+        int n = s.length();
+
+        char str [] = s.toCharArray();
+        int l = 0;
+        int r = n-1;
+
+        while(l<r){
+            str[l] = s.charAt(r);
+            str[r] = s.charAt(l);
+
+            r--;
+            l++;
+        }
+
+        String result = new String(str);
+
+        System.out.println(str);
     }
 
     public static String reverseStringrecurrsion(String str){
