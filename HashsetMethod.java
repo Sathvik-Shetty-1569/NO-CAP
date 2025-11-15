@@ -2,7 +2,7 @@ import java.util.*;
 
 public class HashsetMethod{
     public static void main(String args[]){
-        // itterator();
+        itterator();
         // linkedhashset();
         // treeset();
         // distinctelement();
@@ -10,7 +10,7 @@ public class HashsetMethod{
         // itinearyTicket();
         // largestsubarraysumupto0();
         // subarraysumequaltok();
-        arrayofpositionoftarget();
+        // arrayofpositionoftarget();
 
     }
 
@@ -135,7 +135,6 @@ public class HashsetMethod{
     public static void distinctelement(){
         HashSet<Integer> element = new HashSet<>();
         int arr[] = {4,3,5,7,2,6,8,3,2,7,9,5};
-
         for(Integer e: arr){
             element.add(e);
         }

@@ -13,8 +13,8 @@ public class Arrays2d {
 
         // largest(matrix);
         // spiral(matrix,n,m);
-        // System.out.print("Diagonal sum is "+diagonal(matrix, n,m));
-        searchsortedmatrix(matrix, n,m,key);
+        System.out.print("Diagonal sum is "+diagonal(matrix, n,m));
+        // searchsortedmatrix(matrix, n,m,key);
        
         
 

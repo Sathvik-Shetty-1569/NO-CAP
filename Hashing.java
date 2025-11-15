@@ -6,7 +6,7 @@ public class Hashing {
     //    itteratehashmap(hm);
         // Linkedlisthashmap();
         // treeMap();
-        // MajorityElemente();
+        MajorityElemente();
         // ValidAnagrams();
     }
 
