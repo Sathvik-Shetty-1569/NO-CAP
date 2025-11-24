@@ -1,3 +1,6 @@
+import java.util.*;
+import java.Queue;
+import java.LinkedList;
 public class BinaryTree {
 
     static class Node{
@@ -54,6 +57,37 @@ public class BinaryTree {
             postorder(root.left);
             System.out.print(root.data+" ");
         }
+
+        public static void levelordertraversal(Node root){
+            if(root == null){
+                return;
+            }
+            Queue<Node> q = new LinkedList<>();
+            q.add(root);
+            q.add(null);
+
+            while(!q.isEmpty()){
+                Node currNode = q.remove();
+                if(currNode != null){
+                    System.out.print(currNode.data+" ")
+                    if(currNode.left != null){
+                        q.add(currNode.left);
+                    }
+                    if(currNode.right != null){
+                        q.add(currNode.right);
+                    }
+                }
+                else{
+                    System.out.println();
+                    if(q.isEmpty()){
+                        break;
+                    }
+                    else{
+                        q.add(null);
+                    }
+                }
+            }
+        }
     }
     public static void main(String args[]){
         int arr[] = {1,2,4,-1,-1,5,-1,-1,3,-1,6,-1,-1};
@@ -65,6 +99,8 @@ public class BinaryTree {
         bt.inorder(root);
         System.out.println();
         bt.postorder(root);
+
+        // bt.levelordertraversal(root)
 
 
     }
