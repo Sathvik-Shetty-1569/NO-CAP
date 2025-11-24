@@ -24,12 +24,23 @@ public class BinaryTree {
 
             return newnode;
         }
+
+        public static void preorder(Node root){
+            if(root == null){
+                System.out.print("-1 ");
+                return ;
+            }
+            System.out.print(root.data+" ");
+            preorder(root.left);
+            preorder(root.right);
+        }
     }
     public static void main(String args[]){
         int arr[] = {1,2,4,-1,-1,5,-1,-1,3,-1,6,-1,-1};
         BT bt= new BT();
         Node root = bt.buildtree(arr);
         System.out.println(root.data);
+        bt.preorder(root);
 
 
     }
