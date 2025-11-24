@@ -25,14 +25,23 @@ public class BinaryTree {
             return newnode;
         }
 
-        public static void preorder(Node root){
+        public static void preorder(Node root){  //O(n)
             if(root == null){
-                System.out.print("-1 ");
+                // System.out.print("-1 ");
                 return ;
             }
             System.out.print(root.data+" ");
             preorder(root.left);
             preorder(root.right);
+        }
+
+        public static void inorder(Node root){
+            if(root == null){
+                return;
+            }
+            inorder(root.left);
+            System.out.print(root.data+" ");
+            inorder(root.right);
         }
     }
     public static void main(String args[]){
@@ -41,6 +50,8 @@ public class BinaryTree {
         Node root = bt.buildtree(arr);
         System.out.println(root.data);
         bt.preorder(root);
+        System.out.println();
+        bt.inorder(root);
 
 
     }
