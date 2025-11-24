@@ -43,6 +43,17 @@ public class BinaryTree {
             System.out.print(root.data+" ");
             inorder(root.right);
         }
+
+        public static void postorder(Node root){
+
+            if(root==null){
+                return;
+            }
+
+            postorder(root.right);
+            postorder(root.left);
+            System.out.print(root.data+" ");
+        }
     }
     public static void main(String args[]){
         int arr[] = {1,2,4,-1,-1,5,-1,-1,3,-1,6,-1,-1};
@@ -52,6 +63,8 @@ public class BinaryTree {
         bt.preorder(root);
         System.out.println();
         bt.inorder(root);
+        System.out.println();
+        bt.postorder(root);
 
 
     }
