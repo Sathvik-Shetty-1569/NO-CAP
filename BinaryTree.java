@@ -95,6 +95,16 @@ public class BinaryTree {
             int rh = height(root.right);
             return Math.max(lh,rh)+1;
         }
+
+        public static int nodecount(Node root){
+            if(root == null){
+                return 0;
+            }
+            int lh = nodecount(root.left);
+            int rh = nodecount(root.right);
+
+            return lh+rh+1;
+        }
         
     }
     public static void main(String args[]){
@@ -109,8 +119,9 @@ public class BinaryTree {
         bt.postorder(root);
         System.out.println();
         bt.levelordertraversal(root);
-
         System.out.println("Height of the Binary Tree is "+bt.height(root));
+        System.out.println("Height of the Binary Tree is "+bt.nodecount(root));
+
         
 
     }
