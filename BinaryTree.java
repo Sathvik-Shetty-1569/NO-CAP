@@ -105,6 +105,16 @@ public class BinaryTree {
 
             return lh+rh+1;
         }
+
+        public static int sumofnodes(Node root){
+            if(root == null){
+                return 0;
+            }
+            int lh = sumofnodes(root.left);
+            int rh = sumofnodes(root.right);
+
+            return lh+rh+root.data;
+        }
         
     }
     public static void main(String args[]){
@@ -121,6 +131,8 @@ public class BinaryTree {
         bt.levelordertraversal(root);
         System.out.println("Height of the Binary Tree is "+bt.height(root));
         System.out.println("Height of the Binary Tree is "+bt.nodecount(root));
+        System.out.println("Sum of node of the Binary Tree is "+bt.sumofnodes(root));
+
 
         
 
