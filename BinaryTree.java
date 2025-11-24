@@ -1,6 +1,5 @@
 import java.util.*;
-import java.Queue;
-import java.LinkedList;
+import java.util.LinkedList;
 public class BinaryTree {
 
     static class Node{
@@ -69,7 +68,7 @@ public class BinaryTree {
             while(!q.isEmpty()){
                 Node currNode = q.remove();
                 if(currNode != null){
-                    System.out.print(currNode.data+" ")
+                    System.out.print(currNode.data+" ");
                     if(currNode.left != null){
                         q.add(currNode.left);
                     }
@@ -88,6 +87,15 @@ public class BinaryTree {
                 }
             }
         }
+        public static int height(Node root){
+            if(root == null){
+                return 0;
+            }
+            int lh = height(root.left);
+            int rh = height(root.right);
+            return Math.max(lh,rh)+1;
+        }
+        
     }
     public static void main(String args[]){
         int arr[] = {1,2,4,-1,-1,5,-1,-1,3,-1,6,-1,-1};
@@ -99,9 +107,11 @@ public class BinaryTree {
         bt.inorder(root);
         System.out.println();
         bt.postorder(root);
+        System.out.println();
+        bt.levelordertraversal(root);
 
-        // bt.levelordertraversal(root)
-
+        System.out.println("Height of the Binary Tree is "+bt.height(root));
+        
 
     }
 }
