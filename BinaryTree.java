@@ -57,7 +57,7 @@ public class BinaryTree {
             System.out.print(root.data+" ");
         }
 
-        public static void levelordertraversal(Node root){
+        public static void levelordertraversal(Node root){ //Using Queue ||
             if(root == null){
                 return;
             }
@@ -115,6 +115,43 @@ public class BinaryTree {
 
             return lh+rh+root.data;
         }
+
+          static class info{
+            int height;
+            int diameter;
+            public  info(int height, int diameter){
+                this.height = height;
+                this.diameter = diameter;
+            }
+        }
+
+        public static int diameter(Node root){ //Approach 1 = 0(n^2)
+            if(root == null){
+                return 0;
+            }
+            int ld = diameter(root.left);
+            int rd = diameter(root.right);
+            int lh = height(root.left);
+            int rh = height(root.right);
+
+            int selfd = lh+rh+1;
+
+            return Math.max(selfd, Math.max(ld,rd));
+        }
+
+
+        public static info diameteropti(Node root){ //Approach 2 = 0(n)
+            if(root == null){
+                return new info(0,0);
+            }
+            info lhinfo = diameteropti(root.left);
+            info rhinfo = diameteropti(root.right);
+
+            int diameter = Math.max(lhinfo.height+rhinfo.height+1,Math.max(lhinfo.diameter, rhinfo.diameter));
+            int height = Math.max(lhinfo.height,rhinfo.height) + 1;
+
+            return new info(height, diameter);
+        }
         
     }
     public static void main(String args[]){
@@ -132,6 +169,10 @@ public class BinaryTree {
         System.out.println("Height of the Binary Tree is "+bt.height(root));
         System.out.println("Height of the Binary Tree is "+bt.nodecount(root));
         System.out.println("Sum of node of the Binary Tree is "+bt.sumofnodes(root));
+        System.out.println("Diameter of the Binary Tree is "+bt.diameter(root));
+        System.out.println("Diameter of the Binary Tree is "+bt.diameteropti(root).diameter);
+
+
 
 
         
