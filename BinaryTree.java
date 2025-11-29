@@ -57,6 +57,8 @@ public class BinaryTree {
             System.out.print(root.data+" ");
         }
 
+        
+
         public static void levelordertraversal(Node root){ //Using Queue ||
             if(root == null){
                 return;
@@ -87,6 +89,8 @@ public class BinaryTree {
                 }
             }
         }
+
+
         public static int height(Node root){
             if(root == null){
                 return 0;

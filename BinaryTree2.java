@@ -13,7 +13,7 @@ public class BinaryTree2 {
         }
     }
 
-    public static boolean identical(Node MT, Node ST){
+    public static boolean identical(Node MT, Node ST){ //checking
 
         if(MT ==null && ST == null){
             return true;
@@ -32,7 +32,7 @@ public class BinaryTree2 {
         return true;
     }
 
-    public static boolean subtreecheck(Node MT, Node ST){
+    public static boolean subtreecheck(Node MT, Node ST){ //Traversing
         if(MT == null){
             return false;
         }
