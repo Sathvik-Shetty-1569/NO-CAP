@@ -1,3 +1,5 @@
+import java.util.*;
+import java.util.LinkedList;
 public class BinaryTree2 {
 
     static class Node {
@@ -42,6 +44,50 @@ public class BinaryTree2 {
       
       return subtreecheck(MT.left,ST) || subtreecheck(MT.right, ST);
     }
+    static class Info{
+        int hd;
+        Node node;
+        Info(int hd, Node node){
+            this.hd = hd;
+            this.node = node;
+        }
+    }
+    public static void topviewoftree(Node root){
+        Queue<Info> q = new LinkedList<>();
+        HashMap<Integer, Node> map= new HashMap<>();
+        q.add(new Info(0, root));
+        q.add(null);
+        int min = 0;
+        int max = 0;
+        while(!q.isEmpty()){
+            Info curr = q.remove();
+            if(curr==null){
+                if(q.isEmpty()){
+                    break;
+                }
+                q.add(null);
+            }
+
+            else{
+                if(!map.containsKey(curr.hd)){
+                    map.put(curr.hd, curr.node);
+                }
+                if(curr.node.left!=null){
+                    q.add(new Info(curr.hd-1, curr.node.left));
+                    min = Math.min(min, curr.hd-1);
+                }
+                if(curr.node.right!=null){
+                    q.add(new Info(curr.hd+1, curr.node.right));
+                    max = Math.max(max, curr.hd+1);
+                }
+            }
+
+        }
+
+        for(int i = min;i<=max;i++){
+            System.out.print(map.get(i).data+" ");
+        }
+    }
     public static void main(String args[]){
         Node maintree = new Node(1);
         maintree.left = new Node(2);
@@ -54,5 +100,7 @@ public class BinaryTree2 {
         subtree.right = new Node(5);
 
         System.out.println(subtreecheck(maintree, subtree));
+         topviewoftree(maintree);
+
     }
 }
