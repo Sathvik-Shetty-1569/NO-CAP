@@ -142,7 +142,19 @@ public class BinaryTree2 {
                 System.out.print(temp.data+" ");
             }
 
+            
 
+    }
+    public static void kthlevelrecursive(Node root, int k,int lvl){
+        if(root==null){
+            return;
+        }
+        if(lvl==k){
+            System.out.print(root.data+" ");
+            return;
+        }
+        kthlevelrecursive(root.left,k,lvl+1);
+        kthlevelrecursive(root.right, k, lvl+1);
     }
     public static void main(String args[]){
         Node maintree = new Node(1);
@@ -159,6 +171,8 @@ public class BinaryTree2 {
         topviewoftree(maintree);
         System.out.println();
         kthlevel(maintree, 3);
+        System.out.println();
+        kthlevelrecursive(maintree, 3,1);
 
 
     }
