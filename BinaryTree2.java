@@ -88,6 +88,62 @@ public class BinaryTree2 {
             System.out.print(map.get(i).data+" ");
         }
     }
+
+    class kinfo{
+        Node node;
+        int k ;
+
+        kinfo(Node node, int k){
+            this.node = node;
+            this.k = k;
+        }
+    }
+
+    public static void kthlevel(Node root,int k){
+            if (root == null) return;
+
+        Queue <Node> q = new LinkedList<>();
+        q.add(root);
+        q.add(null);
+        int count=1;
+
+        while(!q.isEmpty()){
+             
+            Node curr = q.remove();
+
+            if(curr!=null){
+                if(curr.left!=null){
+                    q.add(curr.left);
+                }
+                if(curr.right!=null){
+                    q.add(curr.right);
+                }
+                
+            }
+            else if(count+1 == k){
+                    break;
+                }
+            
+            else{
+                if(q.isEmpty()){
+                    break;
+                }
+                q.add(null);
+                count++;
+               
+            }
+
+            
+           
+        }
+
+         while(q.peek()!=null){
+                Node temp = q.poll();
+                System.out.print(temp.data+" ");
+            }
+
+
+    }
     public static void main(String args[]){
         Node maintree = new Node(1);
         maintree.left = new Node(2);
@@ -100,7 +156,10 @@ public class BinaryTree2 {
         subtree.right = new Node(5);
 
         System.out.println(subtreecheck(maintree, subtree));
-         topviewoftree(maintree);
+        topviewoftree(maintree);
+        System.out.println();
+        kthlevel(maintree, 3);
+
 
     }
 }
