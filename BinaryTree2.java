@@ -268,6 +268,28 @@ public class BinaryTree2 {
         return max+1;
 
     }
+
+    public static int transformsumnodes(Node root){
+        if(root == null){
+            return 0;
+        }
+        int left = transformsumnodes(root.left);
+        int right = transformsumnodes(root.right);
+        int data = root.data;
+        int newleft = (root.left==null)?0:root.left.data;
+        int newright = (root.right==null)?0:root.right.data;
+        root.data = newleft+left+newright+right;
+
+        return data;
+    }
+    public static void preorder(Node root){
+        if(root == null){
+            return ;
+        }
+        System.out.print(root.data+" ");
+        preorder(root.left);
+        preorder(root.right);
+    }
     public static void main(String args[]){
         Node maintree = new Node(1);
         maintree.left = new Node(2);
@@ -275,10 +297,10 @@ public class BinaryTree2 {
         maintree.left.left = new Node(4);
         maintree.left.right = new Node (5);
 
-        Node subtree = new Node(2);
-        subtree.left = new Node(4);
-        subtree.right = new Node(5);
-        System.out.println(subtreecheck(maintree, subtree));
+        // Node subtree = new Node(2);
+        // subtree.left = new Node(4);
+        // subtree.right = new Node(5);
+        // System.out.println(subtreecheck(maintree, subtree));
         
         // topviewoftree(maintree);
         // System.out.println();
@@ -288,15 +310,21 @@ public class BinaryTree2 {
 
         // kthlevelrecursive(maintree, 3,1);
         // System.out.println();
-        lca1(maintree, 04,5);
-        System.out.println();
+        // lca1(maintree, 04,5);
+        // System.out.println();
 
         // System.err.println(lca2(maintree,4,5).data);
 
-        minDist(maintree, 4, 3);
-        System.out.println();
+        // minDist(maintree, 4, 3);
+        // System.out.println();
 
-        kthancestor(maintree,4,1);
+        // kthancestor(maintree,4,1);
+        // System.out.println();
+
+        transformsumnodes(maintree);
+        preorder(maintree);
+
+
 
 
 
