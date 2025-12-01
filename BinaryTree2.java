@@ -174,39 +174,27 @@ public class BinaryTree2 {
    }
 
    public static ArrayList<Integer> path(Node root, int root1, ArrayList<Integer> array){
-
-  
-
      if (root == null) {
         return null;
     }
-
-
     if (root.data == root1) {
         return new ArrayList<>(array);   // <-- IMPORTANT FIX
     }
         array.add(root.data);
-
     ArrayList<Integer> left = path(root.left, root1, array);
 
     if (left != null) {
             array.remove(array.size() - 1);  // FIX
-
         return left;
     }
-
-   
+    
     ArrayList<Integer> right = path(root.right, root1, array);
-
     if (right != null) {
             array.remove(array.size() - 1);  // FIX
-
         return right;
     }
-
     array.remove(array.size() - 1);
     return null;
-
    }
 
     public static Node lca2(Node root, int root1, int root2){
@@ -222,11 +210,42 @@ public class BinaryTree2 {
         Node right = lca2(root.right, root1, root2);
 
         if(left!=null && right!=null){
-            
             return root;
         }
 
         return (left!=null)? left : right;
+    }
+
+    public static int lcadist(Node root, int v1, int dist){
+
+    if(root == null){
+        return dist;
+    }
+    if(root.data == v1 ){
+        return dist +1;
+    }
+
+    int left = lcadist(root.left, v1, dist);
+    int right = lcadist(root.right, v1, dist);
+
+    if(left>0){
+        left++;
+    }
+    if(right > 0){
+        right++;
+    }
+    return (left>0)?left:right;
+    }
+
+    public static void minDist(Node root, int v1, int v2){
+        if(root == null){
+            return ;
+        }
+
+        int left = lcadist(root, v1, 0);
+        int right = lcadist(root, v2, 0);
+
+        System.out.println("Minimum distande is "+(left + right));
     }
     public static void main(String args[]){
         Node maintree = new Node(1);
@@ -252,6 +271,9 @@ public class BinaryTree2 {
         System.out.println();
 
         // System.err.println(lca2(maintree,4,5).data);
+
+        minDist(maintree, 4, 3);
+
 
 
 
