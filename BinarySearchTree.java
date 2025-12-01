@@ -28,6 +28,58 @@ public class BinarySearchTree {
 
         }
 
+        public static boolean Search(Node root, int v){
+            if(root == null){
+                return false;
+            }
+            if(v == root.data){
+                System.out.println("The value "+v+" is there in the binary search");
+                return true;
+            }
+            if(root.data>v){
+            return Search(root.left, v);
+            }
+            else{
+            return Search(root.right, v);
+            }
+        }
+
+        public static Node delete(Node root, int v){
+            if(root == null){
+                return null;
+            }
+            if(v<root.data){
+                root.left = delete(root.left, v);
+            }
+            else if(root.data<v){
+                root.right = delete(root.right, v);
+            }
+else{
+            if(root.left==null && root.right==null){
+                return null;
+            }
+            if(root.left ==null){
+                return root.right;
+            }
+            else if(root.right == null){
+                return root.left;
+            }
+            else{
+                Node IS = findOrderofSuccessor(root.right);
+                root.data = IS.data;
+                root.right = delete(root.right, IS.data);
+            }
+        }
+            return root;
+        }
+
+        public static Node findOrderofSuccessor(Node root){
+            while(root.left!=null){
+                root = root.left;
+            }
+            return root;
+        }
+
     }
 
       public static void inorder(Node root){
@@ -46,6 +98,13 @@ public class BinarySearchTree {
            root = bs.insert(arr[i], root);
         }
         inorder(root);
+        System.out.println();
 
+        bs.Search(root,3);
+        System.out.println();
+
+        root = bs.delete(root, 6);
+        inorder(root);
+        System.out.println();
     }
 }
