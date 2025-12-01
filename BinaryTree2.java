@@ -247,6 +247,27 @@ public class BinaryTree2 {
 
         System.out.println("Minimum distande is "+(left + right));
     }
+
+    public static int kthancestor(Node root, int v,int n){
+        if(root == null){
+            return -1;
+        }
+        if(root.data == v){
+            
+            return 0;
+        }
+        int left = kthancestor(root.left,v, n);
+        int right = kthancestor(root.right,v, n);
+        if(left == -1 && right == -1){
+            return -1;
+        }
+        int max = Math.max(left,right);
+        if(max+1 == n){
+            System.out.println(root.data);
+        }
+        return max+1;
+
+    }
     public static void main(String args[]){
         Node maintree = new Node(1);
         maintree.left = new Node(2);
@@ -273,6 +294,9 @@ public class BinaryTree2 {
         // System.err.println(lca2(maintree,4,5).data);
 
         minDist(maintree, 4, 3);
+        System.out.println();
+
+        kthancestor(maintree,4,1);
 
 
 
