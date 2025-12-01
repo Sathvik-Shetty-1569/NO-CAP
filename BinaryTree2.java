@@ -129,14 +129,9 @@ public class BinaryTree2 {
                     break;
                 }
                 q.add(null);
-                count++;
-               
+                count++;      
             }
-
-            
-           
         }
-
          while(q.peek()!=null){
                 Node temp = q.poll();
                 System.out.print(temp.data+" ");
@@ -156,6 +151,81 @@ public class BinaryTree2 {
         kthlevelrecursive(root.left,k,lvl+1);
         kthlevelrecursive(root.right, k, lvl+1);
     }
+
+    public static void lowestcommonancestor(Node root ,int root1,int root2){
+        ArrayList<Integer> path1 = new ArrayList<>(); ;
+        ArrayList<Integer> path2 = new ArrayList<>();
+        Node curr1 = root;
+        Node curr2 = root;
+
+        while(curr1!=null && curr2!=null){
+            if(curr1.data != root1){
+                path1.add(curr1.data);
+                curr1 = curr1.left;
+            }
+            if(curr2.data != root2){
+                path2.add(curr2.data);
+                curr2 = curr2.right;
+            }
+            if(curr1.data == root1){
+                break;
+            }
+            if(curr2.data == root2){
+                break;
+            }
+        }
+
+        if(curr2.data != root2){
+            while(curr2!=null){
+                if(curr2.data != root2){
+                path2.add(curr2.data);
+                curr2 = curr2.right;
+            }
+             if(curr2.data == root2){
+                break;
+            }
+            }
+        }
+
+
+        if(curr1.data != root1){
+            while(curr1!=null){
+                if(curr1.data != root1){
+                path1.add(curr1.data);
+                curr1 = curr1.right;
+            }
+             if(curr1.data == root1){
+                break;
+            }
+            }
+        }
+        int i = 0;
+        int lowestcommon = 0;
+        while(path1.get(i) == path2.get(i)){
+            lowestcommon = path1.get(i);
+            i++;
+        }
+        System.out.println("The Lowest common ancestor of both the nodes is "+lowestcommon);
+    }
+
+    public static Node lca2(Node root, int root1, int root2){
+        if(root == null){
+            return null;
+        }
+
+        if(root.data == root1 || root.data == root2){
+            return root;
+        }
+
+        Node left = lca2(root.left, root1, root2);
+        Node right = lca2(root.right, root1, root2);
+
+        if(left!=null && right!=null){
+            return root;
+        }
+
+        return (left!=null)? left : right;
+    }
     public static void main(String args[]){
         Node maintree = new Node(1);
         maintree.left = new Node(2);
@@ -173,6 +243,11 @@ public class BinaryTree2 {
         kthlevel(maintree, 3);
         System.out.println();
         kthlevelrecursive(maintree, 3,1);
+
+        System.out.println();
+        // lowestcommonancestor(maintree, 4, 5);
+        System.err.println(lca2(maintree,4,5).data);
+
 
 
     }
