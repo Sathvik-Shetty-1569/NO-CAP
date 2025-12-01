@@ -99,6 +99,7 @@ public class BinaryTree2 {
         }
     }
 
+
     public static void kthlevel(Node root,int k){
             if (root == null) return;
 
@@ -152,61 +153,61 @@ public class BinaryTree2 {
         kthlevelrecursive(root.right, k, lvl+1);
     }
 
-    public static void lowestcommonancestor(Node root ,int root1,int root2){
-        ArrayList<Integer> path1 = new ArrayList<>(); ;
-        ArrayList<Integer> path2 = new ArrayList<>();
-        Node curr1 = root;
-        Node curr2 = root;
-
-        while(curr1!=null && curr2!=null){
-            if(curr1.data != root1){
-                path1.add(curr1.data);
-                curr1 = curr1.left;
-            }
-            if(curr2.data != root2){
-                path2.add(curr2.data);
-                curr2 = curr2.right;
-            }
-            if(curr1.data == root1){
-                break;
-            }
-            if(curr2.data == root2){
-                break;
-            }
-        }
-
-        if(curr2.data != root2){
-            while(curr2!=null){
-                if(curr2.data != root2){
-                path2.add(curr2.data);
-                curr2 = curr2.right;
-            }
-             if(curr2.data == root2){
-                break;
-            }
-            }
-        }
-
-
-        if(curr1.data != root1){
-            while(curr1!=null){
-                if(curr1.data != root1){
-                path1.add(curr1.data);
-                curr1 = curr1.right;
-            }
-             if(curr1.data == root1){
-                break;
-            }
-            }
-        }
-        int i = 0;
-        int lowestcommon = 0;
-        while(path1.get(i) == path2.get(i)){
-            lowestcommon = path1.get(i);
-            i++;
-        }
-        System.out.println("The Lowest common ancestor of both the nodes is "+lowestcommon);
+   public static void lca1(Node root, int root1, int root2){
+    if(root == null){
+        return ;
     }
+    ArrayList<Integer> path1 = new ArrayList<>();
+    ArrayList<Integer> path2 = new ArrayList<>();
+
+    path1 = path( root, root1, path1);
+    path2 = path(root, root2, path2);
+    int i = 0;
+    int lowest = 0;
+    while(i< path1.size() && i<path2.size() && path1.get(i) == path2.get(i)){
+        lowest = path1.get(i);
+        i++;
+    }
+
+    System.out.println("The Lowest Common Ancestor is "+lowest);
+
+   }
+
+   public static ArrayList<Integer> path(Node root, int root1, ArrayList<Integer> array){
+
+  
+
+     if (root == null) {
+        return null;
+    }
+
+
+    if (root.data == root1) {
+        return new ArrayList<>(array);   // <-- IMPORTANT FIX
+    }
+        array.add(root.data);
+
+    ArrayList<Integer> left = path(root.left, root1, array);
+
+    if (left != null) {
+            array.remove(array.size() - 1);  // FIX
+
+        return left;
+    }
+
+   
+    ArrayList<Integer> right = path(root.right, root1, array);
+
+    if (right != null) {
+            array.remove(array.size() - 1);  // FIX
+
+        return right;
+    }
+
+    array.remove(array.size() - 1);
+    return null;
+
+   }
 
     public static Node lca2(Node root, int root1, int root2){
         if(root == null){
@@ -221,6 +222,7 @@ public class BinaryTree2 {
         Node right = lca2(root.right, root1, root2);
 
         if(left!=null && right!=null){
+            
             return root;
         }
 
@@ -236,17 +238,20 @@ public class BinaryTree2 {
         Node subtree = new Node(2);
         subtree.left = new Node(4);
         subtree.right = new Node(5);
-
         System.out.println(subtreecheck(maintree, subtree));
-        topviewoftree(maintree);
-        System.out.println();
-        kthlevel(maintree, 3);
-        System.out.println();
-        kthlevelrecursive(maintree, 3,1);
+        
+        // topviewoftree(maintree);
+        // System.out.println();
+        
+        // kthlevel(maintree, 3);
+        // System.out.println();
 
+        // kthlevelrecursive(maintree, 3,1);
+        // System.out.println();
+        lca1(maintree, 04,5);
         System.out.println();
-        // lowestcommonancestor(maintree, 4, 5);
-        System.err.println(lca2(maintree,4,5).data);
+
+        // System.err.println(lca2(maintree,4,5).data);
 
 
 
