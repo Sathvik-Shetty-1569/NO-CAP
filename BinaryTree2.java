@@ -290,12 +290,27 @@ public class BinaryTree2 {
         preorder(root.left);
         preorder(root.right);
     }
+
+    public static boolean univalued(Node root){
+        if(root == null){
+            return true;
+        }
+
+        if(root.left!=null && root.left.data!=root.data){
+            return false;
+        }
+        if(root.right!=null && root.right.data!=root.data){
+            return false;
+        }
+
+        return univalued(root.left) && univalued(root.right);
+    }
     public static void main(String args[]){
         Node maintree = new Node(1);
-        maintree.left = new Node(2);
-        maintree.right = new Node(3);
-        maintree.left.left = new Node(4);
-        maintree.left.right = new Node (5);
+        maintree.left = new Node(1);
+        maintree.right = new Node(1);
+        maintree.left.left = new Node(1);
+        maintree.left.right = new Node (1);
 
         // Node subtree = new Node(2);
         // subtree.left = new Node(4);
@@ -321,8 +336,10 @@ public class BinaryTree2 {
         // kthancestor(maintree,4,1);
         // System.out.println();
 
-        transformsumnodes(maintree);
-        preorder(maintree);
+        // transformsumnodes(maintree);
+        // preorder(maintree);
+
+        System.out.println(univalued(maintree));
 
 
 
