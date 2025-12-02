@@ -216,34 +216,35 @@ public class BinaryTree2 {
         return (left!=null)? left : right;
     }
 
-    public static int lcadist(Node root, int v1, int dist){
+    public static int lcadist(Node root, int v1){
 
     if(root == null){
-        return dist;
+        return -1;
     }
     if(root.data == v1 ){
-        return dist +1;
+        return 0;
     }
 
-    int left = lcadist(root.left, v1, dist);
-    int right = lcadist(root.right, v1, dist);
+    int left = lcadist(root.left, v1);
+    int right = lcadist(root.right, v1);
 
-    if(left>0){
-        left++;
-    }
-    if(right > 0){
-        right++;
-    }
-    return (left>0)?left:right;
+   if(left!=-1){
+    return left +1;
+   }
+   if(right!=-1){
+    return right+1;
+   }
+    
+   return -1;
     }
 
     public static void minDist(Node root, int v1, int v2){
         if(root == null){
             return ;
         }
-
-        int left = lcadist(root, v1, 0);
-        int right = lcadist(root, v2, 0);
+        Node newnode = lca2(root, v1, v2);
+        int left = lcadist(newnode, v1);
+        int right = lcadist(newnode, v2);
 
         System.out.println("Minimum distande is "+(left + right));
     }
@@ -307,10 +308,10 @@ public class BinaryTree2 {
     }
     public static void main(String args[]){
         Node maintree = new Node(1);
-        maintree.left = new Node(1);
-        maintree.right = new Node(1);
-        maintree.left.left = new Node(1);
-        maintree.left.right = new Node (1);
+        maintree.left = new Node(2);
+        maintree.right = new Node(3);
+        maintree.left.left = new Node(4);
+        maintree.left.right = new Node (5);
 
         // Node subtree = new Node(2);
         // subtree.left = new Node(4);
@@ -330,8 +331,8 @@ public class BinaryTree2 {
 
         // System.err.println(lca2(maintree,4,5).data);
 
-        // minDist(maintree, 4, 3);
-        // System.out.println();
+        minDist(maintree, 4, 5);
+        System.out.println();
 
         // kthancestor(maintree,4,1);
         // System.out.println();
@@ -339,7 +340,7 @@ public class BinaryTree2 {
         // transformsumnodes(maintree);
         // preorder(maintree);
 
-        System.out.println(univalued(maintree));
+        // System.out.println(univalued(maintree));
 
 
 
