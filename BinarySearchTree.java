@@ -1,3 +1,4 @@
+import java.util.*;
 public class BinarySearchTree {
 
     static class Node{
@@ -107,6 +108,26 @@ else{
                 printinrange(root.right, i, j);
             }
         }
+
+        public static void roottoleaf(Node root,ArrayList<Integer>arr){
+            if(root == null){
+               
+            return;
+        }
+        arr.add(root.data);
+        
+        roottoleaf(root.left, arr);
+        roottoleaf(root.right, arr);
+        if(root.left == null && root.right==null){
+         for(int i = 0;i<arr.size();i++){
+                System.out.print(arr.get(i)+" ");
+            }
+            System.out.print(" -> ");
+    }
+            arr.remove(arr.size()-1);
+            return;
+        
+        }
     public static void main(String args[]){
         BST bs = new BST();
         Node root = null;
@@ -117,14 +138,16 @@ else{
         inorder(root);
         System.out.println();
 
-        bs.Search(root,3);
-        System.out.println();
+        // bs.Search(root,3);
+        // System.out.println();
 
-        root = bs.delete(root, 6);
-        inorder(root);
-        System.out.println();
+        // root = bs.delete(root, 6);
+        // inorder(root);
+        // System.out.println();
 
-        printinrange(root,2,6);
-        System.out.println();
+        // printinrange(root,2,6);
+        // System.out.println();
+    ArrayList<Integer> a = new ArrayList<>();
+        roottoleaf(root,a);
     }
 }
