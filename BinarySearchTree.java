@@ -92,21 +92,21 @@ else{
             inorder(root.right);
         }
 
-        public static void printinrange(Node root,int i, int j){
-            if(root == null){
-                return ;
-            }
-            if(root.data<i){
-                printinrange(root.left, i, j);
-            }
-            else if(root.data>j){
-                printinrange(root.right, i, j);
-            }
-            else if(i<=root.data && root.data<=j ){
-                System.out.print(root.data+" ");
-                printinrange(root.left, i, j);
-                printinrange(root.right, i, j);
-            }
+            public static void printinrange(Node root,int i, int j){
+                if(root == null){
+                    return ;
+                }
+                if(root.data<i){
+                    printinrange(root.right, i, j);
+                }
+                else if(root.data>j){
+                    printinrange(root.left, i, j);
+                }
+                else if(i<=root.data && root.data<=j ){
+                    System.out.print(root.data+" ");
+                    printinrange(root.left, i, j);
+                    printinrange(root.right, i, j);
+                }
         }
 
         public static void roottoleaf(Node root,ArrayList<Integer>arr){
@@ -147,6 +147,21 @@ static ArrayList<Integer> list = new ArrayList<>();
             }
             return true;
         }
+
+        public static boolean validatebstapproach2(Node root,Node min,Node max){
+            if(root == null){
+                return true;
+            }
+            if(max!=null && max.data<=root.data){
+                return false;
+            }
+            else if(min!=null && min.data>=root.data){
+                return false;
+            }
+
+            return validatebstapproach2(root.left,min,root)&&validatebstapproach2(root.right,root,max);
+
+        }
     public static void main(String args[]){
         BST bs = new BST();
         Node root = null;
@@ -169,6 +184,7 @@ static ArrayList<Integer> list = new ArrayList<>();
     // ArrayList<Integer> a = new ArrayList<>();
     //     roottoleaf(root,a);
 
-        System.out.println(validateapproach1(root));
+        // System.out.println(validateapproach1(root));
+        System.out.println(validatebstapproach2(root,null,null));
     }
 }
