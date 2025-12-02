@@ -162,6 +162,20 @@ static ArrayList<Integer> list = new ArrayList<>();
             return validatebstapproach2(root.left,min,root)&&validatebstapproach2(root.right,root,max);
 
         }
+
+        public static Node createmirror(Node root){
+            if(root == null){
+                return null;
+            }
+
+            Node left = createmirror(root.left);
+            Node right = createmirror(root.right);
+
+            root.left = right;
+            root.right = left;
+
+            return root;
+        }
     public static void main(String args[]){
         BST bs = new BST();
         Node root = null;
@@ -185,6 +199,11 @@ static ArrayList<Integer> list = new ArrayList<>();
     //     roottoleaf(root,a);
 
         // System.out.println(validateapproach1(root));
-        System.out.println(validatebstapproach2(root,null,null));
+        
+        // System.out.println(validatebstapproach2(root,null,null));
+        // System.out.println();
+
+        Node mirror = createmirror(root);
+        inorder(mirror);
     }
 }
