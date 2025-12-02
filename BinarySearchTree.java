@@ -90,6 +90,23 @@ else{
             System.out.print(root.data+" ");
             inorder(root.right);
         }
+
+        public static void printinrange(Node root,int i, int j){
+            if(root == null){
+                return ;
+            }
+            if(root.data<i){
+                printinrange(root.left, i, j);
+            }
+            else if(root.data>j){
+                printinrange(root.right, i, j);
+            }
+            else if(i<=root.data && root.data<=j ){
+                System.out.print(root.data+" ");
+                printinrange(root.left, i, j);
+                printinrange(root.right, i, j);
+            }
+        }
     public static void main(String args[]){
         BST bs = new BST();
         Node root = null;
@@ -105,6 +122,9 @@ else{
 
         root = bs.delete(root, 6);
         inorder(root);
+        System.out.println();
+
+        printinrange(root,2,6);
         System.out.println();
     }
 }
