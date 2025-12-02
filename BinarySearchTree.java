@@ -128,6 +128,25 @@ else{
             return;
         
         }
+static ArrayList<Integer> list = new ArrayList<>();
+        public static void validatebst(Node root,ArrayList<Integer>list){
+        if(root == null){
+            return ;
+        }
+        validatebst(root.left,list);
+        list.add(root.data);
+        validatebst(root.right,list);
+        }
+
+        public static boolean validateapproach1(Node root){
+            validatebst(root, list);
+            for(int i=0;i<list.size()-1;i++){
+                if(list.get(i)>list.get(i+1)){
+                    return false;
+                }
+            }
+            return true;
+        }
     public static void main(String args[]){
         BST bs = new BST();
         Node root = null;
@@ -147,7 +166,9 @@ else{
 
         // printinrange(root,2,6);
         // System.out.println();
-    ArrayList<Integer> a = new ArrayList<>();
-        roottoleaf(root,a);
+    // ArrayList<Integer> a = new ArrayList<>();
+    //     roottoleaf(root,a);
+
+        System.out.println(validateapproach1(root));
     }
 }
