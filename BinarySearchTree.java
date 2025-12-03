@@ -176,6 +176,17 @@ static ArrayList<Integer> list = new ArrayList<>();
 
             return root;
         }
+
+        public static Node sortedtobalance(int sortedarr[],int st, int ed){
+            if(st>ed){
+                return null;
+            }
+            int mid = (st+ed)/2;
+            Node newnode = new Node(sortedarr[mid]);
+            newnode.left = sortedtobalance(sortedarr, st, mid-1);
+            newnode.right = sortedtobalance(sortedarr, mid+1, ed);
+            return newnode;
+        }
     public static void main(String args[]){
         BST bs = new BST();
         Node root = null;
@@ -205,5 +216,10 @@ static ArrayList<Integer> list = new ArrayList<>();
 
         Node mirror = createmirror(root);
         inorder(mirror);
+        System.out.println();
+        
+        int sortedarr[] = {1,3,4,6,7};
+        Node BBT = sortedtobalance(sortedarr,0,sortedarr.length-1);
+        inorder(BBT);
     }
 }
