@@ -257,6 +257,49 @@ static ArrayList<Integer> list = new ArrayList<>();
             }
             return new Info(false, size, max, min);
         }
+
+        public static void mergebst(Node root1, Node root2){
+            ArrayList<Integer> ls = new ArrayList<>();
+            ArrayList<Integer> ls1 = new ArrayList<>();
+
+            getinorderarray(root2, ls);
+            getinorderarray(root2, ls1);
+
+            ArrayList<Integer> finalls = new ArrayList<>();
+            int i = 0;
+            int j = 0;
+            int k = 0;
+            while(i<=ls.size()-1&&j<=ls1.size()-1){
+                if(ls.get(i)<=ls1.get(j)){
+                    finalls.add(ls.get(i));
+                    i++;
+                    k++;
+                }
+                else {
+                    finalls.add(ls1.get(j));
+                    j++;
+                }
+                 
+                    k++;
+            }
+
+                        while(i<=ls.size()-1){
+                            finalls.add(ls.get(i));
+                                i++;
+                                k++;
+                        }
+                         while(j<=ls.size()-1){
+                            finalls.add(ls.get(j));
+                                j++;
+                                k++;
+                        }
+
+                        Node newnode = sortedlisttoBBST(finalls, 0, finalls.size()-1);
+                        inorder(newnode);
+
+
+
+        }
     public static void main(String args[]){
         BST bs = new BST();
         Node root = null;
@@ -297,5 +340,9 @@ static ArrayList<Integer> list = new ArrayList<>();
         System.out.println();
 
         System.out.println(largestBSTinBT(root).size);
+
+        mergebst(root,mirror);
+
+        
     }
 }
