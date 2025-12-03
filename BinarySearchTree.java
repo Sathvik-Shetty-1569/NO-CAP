@@ -187,6 +187,40 @@ static ArrayList<Integer> list = new ArrayList<>();
             newnode.right = sortedtobalance(sortedarr, mid+1, ed);
             return newnode;
         }
+
+        public static void getinorderarray(Node root, ArrayList<Integer>ls){
+            if(root == null){
+                return;
+            }
+            getinorderarray(root.left, ls);
+            ls.add(root.data);
+            getinorderarray(root.right, ls);
+        }
+
+        public static void bsttobalancebst(Node root){
+            if(root == null){
+                System.out.println("Binary Search Tree is Empty");
+                return ;
+            }
+            ArrayList<Integer> ls = new ArrayList<>();
+            getinorderarray(root,ls);
+
+           Node newnode = sortedlisttoBBST(ls,0,ls.size()-1);
+            inorder(newnode);
+        }
+
+        public static Node sortedlisttoBBST(ArrayList<Integer>ls, int st, int ed){
+            if(st>ed){
+                return null;
+            }
+            int mid = (st+ed)/2;
+            Node newnode = new Node(ls.get(mid));
+            newnode.left = sortedlisttoBBST(ls, st, mid-1);
+            newnode.right  = sortedlisttoBBST(ls, mid+1, ed);
+
+            return newnode ;
+
+        }
     public static void main(String args[]){
         BST bs = new BST();
         Node root = null;
@@ -217,9 +251,13 @@ static ArrayList<Integer> list = new ArrayList<>();
         Node mirror = createmirror(root);
         inorder(mirror);
         System.out.println();
-        
+
         int sortedarr[] = {1,3,4,6,7};
         Node BBT = sortedtobalance(sortedarr,0,sortedarr.length-1);
-        inorder(BBT);
+        inorder(BBT);   
+        System.out.println();
+
+        bsttobalancebst(root);
+        System.out.println();
     }
 }
