@@ -219,7 +219,43 @@ static ArrayList<Integer> list = new ArrayList<>();
             newnode.right  = sortedlisttoBBST(ls, mid+1, ed);
 
             return newnode ;
+        }
 
+        static class Info{
+            boolean bst;
+            int size;
+            int max;
+            int min;
+
+            public Info(boolean bst, int size, int max, int min){
+                this.bst = bst;
+                this.size = size;
+                this.max = max;
+                this.min = min;
+            }
+    
+        }
+
+        static int maxBST = 0;
+
+        public static Info largestBSTinBT(Node root){
+            if(root == null){
+                return new Info(true,0,Integer.MIN_VALUE, Integer.MAX_VALUE);
+            }
+            Info leftInfo = largestBSTinBT(root.left);
+            Info rightInfo = largestBSTinBT(root.right);
+            int size = leftInfo.size+rightInfo.size+1;
+            int min = Math.min(root.data,Math.min(leftInfo.min,rightInfo.min));
+            int max = Math.max(root.data , Math.max(rightInfo.min, rightInfo.max));
+
+            if(root.data>=leftInfo.max && root.data<=rightInfo.min){
+                return new Info(false, size, max, min);
+            }
+            if(leftInfo.bst && rightInfo.bst){
+                maxBST = Math.max(maxBST,size);
+                return new Info(true, size, max, min);
+            }
+            return new Info(false, size, max, min);
         }
     public static void main(String args[]){
         BST bs = new BST();
@@ -259,5 +295,7 @@ static ArrayList<Integer> list = new ArrayList<>();
 
         bsttobalancebst(root);
         System.out.println();
+
+        System.out.println(largestBSTinBT(root).size);
     }
 }
