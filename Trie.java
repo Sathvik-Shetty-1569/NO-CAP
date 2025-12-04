@@ -3,11 +3,13 @@ public class Trie {
     static class Node{
         Node children[] = new Node[26];
         boolean eow;
+        int freq;
         
         Node(){
             for(int i = 0;i<children.length;i++){
                 children[i] = null;
             }
+            freq = 1;
         }
     }
 
@@ -19,8 +21,10 @@ public class Trie {
             int idx = word.charAt(i) - 'a';
             if(curr.children[idx] == null){
 
-                Node newnode = new Node();
-                curr.children[idx] = newnode;
+                curr.children[idx] =  new Node();
+            }
+            else{
+                curr.children[idx].freq ++;
             }
             curr = curr.children[idx];
         }
@@ -58,14 +62,37 @@ public class Trie {
         }
         return true;
     }
-    public static void main(String args[]){
-        String word []= {"the", "there", "thee", "a", "any"};
-        String words[] = {"i","like","samsung","mobile"};
-        for(int i = 0;i<words.length;i++){
-            insert(words[i]);
-        }
-        System.out.println(search("Ther"));
 
-        System.out.println(wordbreakproblem("ilikesamsung"));
+    public static void prefixword(Node root, String ans){
+        if(root == null){
+            return;
+        }
+        if(root.freq==1){
+            System.out.println(ans);
+            return;
+        }
+        for(int i = 0;i<root.children.length;i++){
+            if(root.children[i] !=null){
+                prefixword(root.children[i], ans+(char)(i+'a'));
+            }
+        }
+    }
+    public static void main(String args[]){
+        // String words[] = {"i","like","samsung","mobile"};
+        // for(int i = 0;i<words.length;i++){
+        //     insert(words[i]);
+        // }
+        // System.out.println(search("Ther"));
+
+        // System.out.println(wordbreakproblem("ilikesamsung"));
+
+        String word[] = {"zebra","dove","duck","dog"};
+        root.freq = -1;
+        for(int i = 0;i<word.length;i++){
+            insert(word[i]);
+        }
+        prefixword(root, "");
+
+        
     }
 }
