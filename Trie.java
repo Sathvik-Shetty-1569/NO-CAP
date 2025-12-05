@@ -10,6 +10,7 @@ public class Trie {
                 children[i] = null;
             }
             freq = 1;
+            eow = false;
         }
     }
 
@@ -45,6 +46,20 @@ public class Trie {
 
     }
 
+    public static boolean startwith(String word){
+        Node curr = root;
+        for(int i = 0;i<word.length();i++){
+            char c = Character.toLowerCase( word.charAt(i));
+            int idx = c - 'a';
+            if(curr.children[idx] ==null){
+                return false;
+            }
+            curr = curr.children[idx];
+        }
+        return true;
+
+    }
+
     public static boolean wordbreakproblem (String word){
         Node curr = root;
         for(int i = 0;i<word.length();i++){
@@ -77,6 +92,23 @@ public class Trie {
             }
         }
     }
+
+    public static int countnodes(Node root){
+        if(root == null){
+            return 0;
+        }
+        int count = 0;
+        for(int i = 0;i<root.children.length;i++){
+            if(root.children[i] != null){
+                count += countnodes(root.children[i]);
+            }
+        }
+        return count + 1;
+    }
+
+
+
+
     public static void main(String args[]){
         // String words[] = {"i","like","samsung","mobile"};
         // for(int i = 0;i<words.length;i++){
@@ -86,13 +118,18 @@ public class Trie {
 
         // System.out.println(wordbreakproblem("ilikesamsung"));
 
-        String word[] = {"zebra","dove","duck","dog"};
-        root.freq = -1;
-        for(int i = 0;i<word.length;i++){
-            insert(word[i]);
+        // String word[] = {"zebra","dove","duck","dog"};
+        // root.freq = -1;
+        // for(int i = 0;i<word.length;i++){
+        //     insert(word[i]);
+        // }
+        // prefixword(root, "");
+        String str = "ababa";
+        for(int i = 0;i<str.length();i++){
+            String suffix = str.substring(i); 
+            insert(suffix);
         }
-        prefixword(root, "");
-
         
+        System.out.println(countnodes(root));
     }
 }
