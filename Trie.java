@@ -105,6 +105,23 @@ public class Trie {
         }
         return count + 1;
     }
+    static String ans;
+    public static void longestprefix(Node root, StringBuilder temp){
+        if(root == null){
+            return;
+        }
+        for(int i = 0;i<26;i++){
+            if(root.children[i]!=null && root.children[i].eow == true){
+                char c = (char)(i+'a');
+                temp.append(c);
+                if(temp.length()>ans.length()){
+                    ans = temp.toString();
+                }
+                longestprefix(root.children[i], temp);
+                temp.deleteCharAt(temp.length()-1);
+            }
+        }
+    }
 
 
 
@@ -131,5 +148,10 @@ public class Trie {
         }
         
         System.out.println(countnodes(root));
+    }
+
+    String words[] = {"a", "app", "ap","appl","apple","banana", "apply"};
+    for(int i =0;i<words.length;i++){
+        longestprefix(words[i]);
     }
 }
