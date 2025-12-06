@@ -11,6 +11,15 @@ public class Graph {
             this.wgt = wgt;
         }
     }
+
+    public static void findneightbour(int v , ArrayList<Edge>[] vertices){
+        System.out.print("The neighbour of "+v+" = [ ");
+        for(int i = 0;i<vertices[v].size();i++){
+            Edge e = vertices[v].get(i);
+            System.out.print(e.dest+" ");
+        };
+        System.out.println("]");
+    }
     public static void main(String args[]){
         ArrayList<Edge> [] vertices = new ArrayList[4];
         
@@ -30,10 +39,11 @@ public class Graph {
         vertices[3].add(new Edge(3, 1, 3));
         vertices[3].add(new Edge(3, 2, 1));
 
-        for(int i = 0;i<vertices[1].size();i++){
-            Edge e = vertices[1].get(i);
-            System.out.println(e.dest);
-        }
+        findneightbour(1,vertices);
+
+        
+
+
 
     }
 }
