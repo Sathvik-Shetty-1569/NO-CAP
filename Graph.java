@@ -1,4 +1,5 @@
 import java.util.*;
+import java.util.LinkedList;
 public class Graph {
 
     static class Edge{
@@ -20,26 +21,59 @@ public class Graph {
         };
         System.out.println("]");
     }
-    public static void main(String args[]){
-        ArrayList<Edge> [] vertices = new ArrayList[4];
-        
-        for(int i = 0;i<vertices.length;i++){
+
+    public static void creategraph(ArrayList<Edge> []vertices){
+          for(int i = 0;i<vertices.length;i++){
             vertices[i] = new ArrayList<>();
         }
 
-        vertices[0].add(new Edge(0, 1, 5));
+        vertices[0].add(new Edge(0, 1, 1));
+        vertices[0].add(new Edge(0, 2, 1));
         
-        vertices[1].add(new Edge(1, 2, 1));
-        vertices[1].add(new Edge(1, 3, 3));
+        vertices[1].add(new Edge(1, 0, 1));
+        vertices[1].add(new Edge(1, 3, 1));
         
-        vertices[2].add(new Edge(2, 1, 1));
-        vertices[2].add(new Edge(2, 3, 1));
-        vertices[2].add(new Edge(2, 4, 2));
+        vertices[2].add(new Edge(2, 0, 1));
+        vertices[2].add(new Edge(2, 4, 1));
 
-        vertices[3].add(new Edge(3, 1, 3));
-        vertices[3].add(new Edge(3, 2, 1));
+        vertices[3].add(new Edge(3, 1, 5));
+        vertices[3].add(new Edge(3, 4, 3));
+        vertices[3].add(new Edge(3, 5, 1));
 
+        vertices[4].add(new Edge(4, 2, 5));
+        vertices[4].add(new Edge(4, 3, 5));
+        vertices[4].add(new Edge(4, 5, 5));
+
+        vertices[5].add(new Edge(5, 3, 5));        
+        vertices[5].add(new Edge(5, 4, 5));
+        vertices[5].add(new Edge(5, 6, 5));
+
+        vertices[6].add(new Edge(6, 5, 1));
+    }
+
+    public static void bfstraversing(ArrayList<Edge> [] vertices){
+        Queue<Integer> q = new LinkedList<>();
+        q.add(0);
+        boolean visit[] = new boolean[vertices.length];
+        while(!q.isEmpty()){
+            int curr = q.remove();
+            if(!visit[curr]){
+                System.out.print(curr+" ");
+                visit[curr] = true;
+                for(int i =0;i<vertices[curr].size();i++){
+                    Edge e = vertices[curr].get(i); 
+                    q.add(e.dest);
+                }
+                
+            }
+        }
+    }
+    public static void main(String args[]){
+        ArrayList<Edge> [] vertices = new ArrayList[7];
+        creategraph(vertices);
         findneightbour(1,vertices);
+        bfstraversing(vertices);
+
 
         
 
