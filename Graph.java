@@ -68,11 +68,25 @@ public class Graph {
             }
         }
     }
+
+    public static void dfs(int curr, ArrayList<Edge> vertices[], boolean visit[]){
+        System.out.print(curr+" ");
+        visit[curr] = true;
+
+        for(int i = 0;i<vertices[curr].size();i++){
+            Edge e = vertices[curr].get(i);
+            if(!visit[e.dest]){
+                dfs(e.dest, vertices, visit);
+            }
+        }
+    }
     public static void main(String args[]){
-        ArrayList<Edge> [] vertices = new ArrayList[7];
+        int V = 7;
+        ArrayList<Edge> [] vertices = new ArrayList[V];
         creategraph(vertices);
         findneightbour(1,vertices);
-        bfstraversing(vertices);
+        // bfstraversing(vertices);
+        dfs(0, vertices, new boolean[V]);
 
 
         
