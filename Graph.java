@@ -80,6 +80,20 @@ public class Graph {
             }
         }
     }
+
+    public static boolean haspath(ArrayList<Edge> vertices[], boolean visit[], int src , int dest){
+        if(src == dest){
+            return true;
+        }
+        visit[src] = true;
+        for(int i = 0;i<vertices[src].size();i++){
+            Edge e = vertices[src].get(i);
+            if(!visit[e.dest] && haspath(vertices, visit, e.dest, dest)){
+                return true;
+            }
+        }
+        return false;
+    }
     public static void main(String args[]){
         int V = 7;
         ArrayList<Edge> [] vertices = new ArrayList[V];
@@ -87,7 +101,9 @@ public class Graph {
         findneightbour(1,vertices);
         // bfstraversing(vertices);
         dfs(0, vertices, new boolean[V]);
-
+        System.out.println();
+        
+        System.out.println(haspath(vertices, new boolean[V], 0, 5));
 
         
 
