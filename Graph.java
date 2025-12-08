@@ -51,32 +51,48 @@ public class Graph {
         vertices[6].add(new Edge(6, 5, 1));
     }
 
-    public static void bfstraversing(ArrayList<Edge> [] vertices){
-        Queue<Integer> q = new LinkedList<>();
-        q.add(0);
+    public static void bfs(ArrayList<Edge>[]vertices){
+
         boolean visit[] = new boolean[vertices.length];
+        for(int i = 0;i<vertices.length;i++){
+            if(!visit[i]){
+                bfsutil(vertices,visit,i);
+            }
+        }
+    }
+
+
+    public static void bfsutil(ArrayList<Edge> [] vertices, boolean visit[], int curr){
+        Queue<Integer> q = new LinkedList<>();
+        q.add(curr);
         while(!q.isEmpty()){
-            int curr = q.remove();
+            int curr2 = q.remove();
             if(!visit[curr]){
-                System.out.print(curr+" ");
-                visit[curr] = true;
-                for(int i =0;i<vertices[curr].size();i++){
-                    Edge e = vertices[curr].get(i); 
+                System.out.print(curr2+" ");
+                visit[curr2] = true;
+                for(int i =0;i<vertices[curr2].size();i++){
+                    Edge e = vertices[curr2].get(i); 
                     q.add(e.dest);
                 }
                 
             }
         }
     }
+    public static void dfs(ArrayList<Edge> vertices[]){
+        boolean visit[] = new boolean[vertices.length];
+        for(int i =0;i<visit.length;i++){
+            dfsutil(i, vertices, visit);
+        }
+    }
 
-    public static void dfs(int curr, ArrayList<Edge> vertices[], boolean visit[]){
+    public static void dfsutil(int curr, ArrayList<Edge> vertices[], boolean visit[]){
         System.out.print(curr+" ");
         visit[curr] = true;
 
         for(int i = 0;i<vertices[curr].size();i++){
             Edge e = vertices[curr].get(i);
             if(!visit[e.dest]){
-                dfs(e.dest, vertices, visit);
+                dfsutil(e.dest, vertices, visit);
             }
         }
     }
@@ -99,8 +115,8 @@ public class Graph {
         ArrayList<Edge> [] vertices = new ArrayList[V];
         creategraph(vertices);
         findneightbour(1,vertices);
-        // bfstraversing(vertices);
-        dfs(0, vertices, new boolean[V]);
+        bfs(vertices);
+        dfs(vertices);
         System.out.println();
         
         System.out.println(haspath(vertices, new boolean[V], 0, 5));
