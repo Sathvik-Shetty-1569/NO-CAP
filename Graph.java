@@ -128,10 +128,10 @@ public class Graph {
 
         for(int i = 0;i<vertices[curr].size();i++){
             Edge e = vertices[curr].get(i);
-            if(!visit[curr] && dfscycledetection(vertices, visit, e.dest, curr) ){
+            if(!visit[e.dest] && dfscycledetection(vertices, visit, e.dest, curr) ){
                 return true;
             }
-            else if(visit[curr] && e.dest!=pr){
+            else if(visit[e.dest] && e.dest!=pr){
                 return true;
             }
 
@@ -149,7 +149,7 @@ public class Graph {
         
         System.out.println(haspath(vertices, new boolean[V], 0, 5));
         cycledetection(vertices);
-        
+
 
         
 
