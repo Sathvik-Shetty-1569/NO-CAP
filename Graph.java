@@ -64,15 +64,17 @@ public class Graph {
 
     public static void bfsutil(ArrayList<Edge> [] vertices, boolean visit[], int curr){
         Queue<Integer> q = new LinkedList<>();
-        q.add(curr);
+        
         while(!q.isEmpty()){
             int curr2 = q.remove();
-            if(!visit[curr]){
+            if(!visit[curr2]){
                 System.out.print(curr2+" ");
                 visit[curr2] = true;
                 for(int i =0;i<vertices[curr2].size();i++){
                     Edge e = vertices[curr2].get(i); 
-                    q.add(e.dest);
+                        if(!visit[e.dest]) {
+                            q.add(e.dest);
+                        }
                 }
                 
             }
@@ -81,13 +83,16 @@ public class Graph {
     public static void dfs(ArrayList<Edge> vertices[]){
         boolean visit[] = new boolean[vertices.length];
         for(int i =0;i<visit.length;i++){
+            if(!visit[i]){
             dfsutil(i, vertices, visit);
         }
+
+    }
     }
 
     public static void dfsutil(int curr, ArrayList<Edge> vertices[], boolean visit[]){
-        System.out.print(curr+" ");
         visit[curr] = true;
+        System.out.print(curr+" ");
 
         for(int i = 0;i<vertices[curr].size();i++){
             Edge e = vertices[curr].get(i);
