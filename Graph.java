@@ -110,6 +110,34 @@ public class Graph {
         }
         return false;
     }
+
+    public static boolean cycledetection(ArrayList<Edge>vertices[]){
+        boolean visit[] = new boolean[vertices.length];
+        for(int i =0;i<vertices.length;i++){
+            if(!visit[i] ){
+                if(dfscycledetection(vertices,visit,i,-1)){
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public static boolean dfscycledetection(ArrayList<Edge>vertices[],boolean visit[], int curr, int pr){
+        visit[curr] = true;
+
+        for(int i = 0;i<vertices[curr].size();i++){
+            Edge e = vertices[curr].get(i);
+            if(!visit[curr] && dfscycledetection(vertices, visit, e.dest, curr) ){
+                return true;
+            }
+            else if(visit[curr] && e.dest!=pr){
+                return true;
+            }
+
+        }
+        return false;
+    }
     public static void main(String args[]){
         int V = 7;
         ArrayList<Edge> [] vertices = new ArrayList[V];
@@ -120,6 +148,8 @@ public class Graph {
         System.out.println();
         
         System.out.println(haspath(vertices, new boolean[V], 0, 5));
+        cycledetection(vertices);
+        
 
         
 
